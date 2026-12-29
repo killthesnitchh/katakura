@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07070f">
+<title>Катакура Казуноха — Бедствие, закованное в цепи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Underdog&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#07070f; --bg1:#0d0e1a; --bg2:#141628; --bg3:#1a1d33;
+  --line:#262a44; --line2:#33385c;
+  --ink:#d6dae8; --mut:#9aa0b8; --dim:#5c6178;
+  --vio:#8b6cff; --vio2:#5f3dc4; --blu:#5aa0ff; --cyn:#7fd4ff;
+  --red:#ff4d5e; --red2:#c22436; --amb:#ffb454; --fire:#ff9a3c; --gold:#ffd27a;
+  --ok:#58d68d; --warn:#ffb454; --bad:#ff4d5e; --inf:#5aa0ff;
+  --stone1:#454b5c; --stone2:#2e3340; --stone3:#1c1f29; --stonehi:#727a90; --moss:#6f8f5a;
+  --silver:#e8ecf7;
+  --race:#b14274; --race2:#7a1f47; --race-glow:#ff5c94; --race-deep:#3d0f24;
+  --header-h:64px; --tint:#8b6cff;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.55'/></svg>");
+  --mottle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.028 0.05' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='260' height='260' filter='url(%23m)' opacity='0.5'/></svg>");
+}
+body[data-panel="character"]{--tint:#5aa0ff}
+body[data-panel="biography"]{--tint:#ffb454}
+body[data-panel="power"]{--tint:#ff4d5e}
+body[data-panel="appearance"]{--tint:#7fd4ff}
+body[data-panel="race"]{--tint:var(--race-glow)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--ink);font:400 15px/1.65 "Manrope",system-ui,sans-serif;padding-top:var(--header-h);overflow-x:clip;min-height:100vh}
+[hidden]{display:none!important}
+::selection{background:var(--vio2);color:#fff}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px;border-radius:4px}
+.dungeon :focus-visible{outline-color:var(--amb)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rune{width:16px;height:22px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+code{font:600 11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:rgba(127,212,255,.09);border:1px solid rgba(127,212,255,.28);color:var(--cyn);padding:2px 7px;border-radius:6px;white-space:nowrap}
+::-webkit-scrollbar{width:11px;height:8px}
+::-webkit-scrollbar-track{background:#0b0c16;box-shadow:inset 0 0 0 1px #1a1d30}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--vio),var(--vio2));border-radius:8px;border:2px solid #0b0c16}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#a48bff,var(--vio))}
+html{scrollbar-color:var(--vio2) #0b0c16;scrollbar-width:thin}
+body[data-panel="biography"]::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--amb),#8a5a2a)}
+body[data-panel="biography"]{scrollbar-color:#8a5a2a #0b0c16}
+body[data-panel="race"]::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--race-glow),var(--race2))}
+body[data-panel="race"]{scrollbar-color:var(--race2) #0b0c16}
+.tabbar-in::-webkit-scrollbar{height:6px}
+.tabbar-in::-webkit-scrollbar-track{background:#14161f}
+.tabbar-in::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8a5a2a,var(--amb));border:1px solid #14161f}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--vio2);color:#fff;padding:8px 14px;border-radius:8px;transition:top .2s}
+.skip:focus{top:12px}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nebula{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.6}
+.neb-a{width:56vw;height:56vw;left:-16vw;top:-18vw;background:radial-gradient(circle,#3d2f7a 0%,transparent 65%);animation:nebDrift 46s ease-in-out infinite alternate}
+.neb-b{width:44vw;height:44vw;right:-14vw;bottom:-16vw;background:radial-gradient(circle,#5a1f33 0%,transparent 65%);opacity:.4;animation:nebDrift 38s ease-in-out infinite alternate-reverse}
+@keyframes nebDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.12)}}
+.moon{position:fixed;top:76px;right:max(4vw,20px);width:min(300px,34vw);aspect-ratio:1;z-index:0;pointer-events:none;transform:translateY(var(--par,0px))}
+.moon::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 38% 36%,#f0f3fb,#b9c2d8 62%,#8f9ab5 100%);box-shadow:0 0 60px 14px rgba(139,108,255,.28),0 0 150px 50px rgba(90,160,255,.12)}
+.moon::after{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle at 44% 40%,#07070f 0 58%,transparent 59%);transform:translate(-7%,-6%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;background-image:var(--noise);opacity:.05}
+header{position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:50;background:rgba(10,11,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head-in{max-width:1080px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand .sig{width:34px;height:34px;color:var(--vio);filter:drop-shadow(0 0 8px rgba(139,108,255,.6));animation:sigSpin 40s linear infinite}
+@keyframes sigSpin{to{transform:rotate(360deg)}}
+.brand h1{font:600 19px/1.15 "Cormorant",serif;letter-spacing:.5px;color:var(--silver);white-space:nowrap}
+.brand small{display:block;font:500 10.5px/1.3 "Manrope";color:var(--mut);letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player{margin-left:auto;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#161831,#101226);border:1px solid var(--line2);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 6px 20px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.p-play{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--vio),var(--vio2));color:#fff;box-shadow:0 0 14px rgba(139,108,255,.5);transition:transform .15s,box-shadow .2s}
+.p-play:hover{transform:scale(1.06);box-shadow:0 0 22px rgba(139,108,255,.8)}
+.p-play:active{transform:scale(.96)}
+.p-play .ic{width:16px;height:16px}
+.p-play.pulse{animation:softPulse 2.2s ease-in-out infinite}
+@keyframes softPulse{0%,100%{box-shadow:0 0 12px rgba(139,108,255,.45)}50%{box-shadow:0 0 26px rgba(139,108,255,.9)}}
+.p-meta{min-width:0}
+.p-title{display:flex;align-items:center;gap:6px;font:700 12px/1.2 "Manrope";letter-spacing:.4px;color:var(--silver);white-space:nowrap}
+.p-title .ic{width:14px;height:14px;color:var(--gold)}
+.p-sub{display:flex;gap:8px;font:500 10.5px/1.4 "Manrope";color:var(--mut);white-space:nowrap}
+.p-sub b{color:var(--cyn);font-weight:600}
+.p-eq{display:flex;align-items:flex-end;gap:2.5px;height:18px;width:26px}
+.p-eq i{width:3px;height:3px;border-radius:2px;background:linear-gradient(180deg,var(--cyn),var(--vio));transition:height .12s linear}
+#vol{-webkit-appearance:none;appearance:none;width:74px;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--vio) 80%,#2a2e4a 80%);cursor:pointer}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--silver);border:2px solid var(--vio);box-shadow:0 0 8px rgba(139,108,255,.7);cursor:grab}
+#vol::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--silver);border:2px solid var(--vio)}
+.p-mute{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--cyn);transition:.2s}
+.p-mute:hover{border-color:var(--vio);color:#fff}
+.p-mute.off{color:var(--dim);border-color:#2a2e44;background:rgba(255,77,94,.06)}
+.tabbar{position:sticky;top:var(--header-h);z-index:40;background:linear-gradient(180deg,rgba(13,14,26,.94),rgba(13,14,26,.86));backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabbar-in{max-width:1080px;margin:0 auto;padding:16px 20px 10px;display:flex;align-items:flex-end;gap:10px}
+.tab{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:11px;border:1px solid var(--line);background:rgba(20,22,40,.6);color:#a7adc4;font:600 12.5px/1 "Manrope";letter-spacing:1.2px;text-transform:uppercase;transition:transform .18s,border-color .2s,color .2s,box-shadow .25s;position:relative;white-space:nowrap}
+.tab .ic{width:15px;height:15px}
+.tab:hover{transform:translateY(-2px);border-color:var(--vio);color:var(--silver);box-shadow:0 6px 18px -8px rgba(139,108,255,.5)}
+.tab.active{background:linear-gradient(135deg,var(--vio),var(--vio2));border-color:transparent;color:#fff;box-shadow:0 4px 20px -4px rgba(139,108,255,.7)}
+.tab.active::after{content:"";position:absolute;left:14px;right:14px;bottom:-11px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--vio),transparent)}
+
+/* ===== ВКЛАДКА РАСЫ ===== */
+.tab-race{position:relative;background:linear-gradient(180deg,#2a1420 0%,#1a0a14 100%);border:1px solid rgba(177,66,116,.5);color:#e8b8ce;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 6px rgba(0,0,0,.6),0 4px 14px -6px rgba(177,66,116,.4)}
+.tab-race::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 0%,rgba(255,92,148,.12),transparent 60%);pointer-events:none}
+.tab-race::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--race-glow),transparent);opacity:.35;filter:blur(1px)}
+.tab-race:hover{border-color:var(--race-glow);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 22px -6px rgba(255,92,148,.55)}
+.tab-race:hover::after{opacity:.7}
+.tab-race.active{background:linear-gradient(135deg,var(--race) 0%,var(--race2) 100%);border-color:transparent;color:#fff;box-shadow:0 4px 22px -4px rgba(255,92,148,.65)}
+.tab-race.active::after{opacity:1;animation:raceGlow 2.6s ease-in-out infinite}
+@keyframes raceGlow{0%,100%{opacity:.75}50%{opacity:1}}
+.tab-race .tab-sigil{width:15px;height:15px;color:var(--race-glow);filter:drop-shadow(0 0 4px rgba(255,92,148,.7));animation:sigilPulse 3.2s ease-in-out infinite}
+@keyframes sigilPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.tab-race.active .tab-sigil{filter:drop-shadow(0 0 7px rgba(255,255,255,.7))}
+
+.tab-bio{isolation:isolate;padding:9px 30px 8px;min-width:196px;flex-direction:column;gap:2px;border:0;background:none;border-radius:0;transform:none!important;box-shadow:none!important;align-items:center;align-self:flex-end}
+.tab-bio::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(3% 8%,7% 0,94% 2%,100% 10%,99% 88%,96% 100%,5% 98%,0 90%);background:linear-gradient(180deg,#565d70 0%,var(--stone1) 12%,var(--stone2) 55%,var(--stone3) 100%),var(--mottle);background-blend-mode:normal,soft-light;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 6px rgba(0,0,0,.65),inset 3px 0 4px rgba(255,255,255,.05),inset -4px 0 8px rgba(0,0,0,.5)}
+.tab-bio::after{content:"";position:absolute;left:12%;right:12%;bottom:-1px;height:3px;z-index:-1;border-radius:3px;background:linear-gradient(90deg,transparent,var(--fire),var(--gold),var(--fire),transparent);opacity:.25;filter:blur(1px);transition:opacity .3s;box-shadow:0 4px 16px 2px rgba(255,154,60,.35)}
+.tab-bio:hover::after{opacity:.6}
+.tab-bio.active::after{opacity:1;animation:doorLight 2.6s ease-in-out infinite}
+@keyframes doorLight{0%,100%{opacity:.75}50%{opacity:1}}
+.tab-bio.active::before{box-shadow:inset 0 3px 8px rgba(0,0,0,.7),inset 0 -2px 0 rgba(255,180,84,.25),inset 3px 0 4px rgba(0,0,0,.3),inset -4px 0 8px rgba(0,0,0,.5)}
+.slab-runes{display:flex;gap:9px;color:#6a7183;transition:color .3s}
+.slab-runes .rune{width:11px;height:15px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.08))}
+.tab-bio:hover .slab-runes{color:#9a8a6a}
+.tab-bio.active .slab-runes{color:var(--amb);filter:drop-shadow(0 0 5px rgba(255,180,84,.8));animation:runeFlick 2.8s ease-in-out infinite}
+@keyframes runeFlick{0%,100%{opacity:1}42%{opacity:.75}55%{opacity:1}70%{opacity:.85}}
+.slab-label{font:400 16px/1.1 "Underdog",cursive;letter-spacing:2.5px;color:#c3c9d9;text-shadow:0 1px 0 rgba(255,255,255,.09),0 -1px 1px rgba(0,0,0,.9);transition:color .3s,text-shadow .3s}
+.tab-bio.active .slab-label{color:var(--gold);text-shadow:0 0 12px rgba(255,180,84,.55),0 -1px 1px rgba(0,0,0,.9)}
+.slab-sub{font:600 8px/1 "Manrope";letter-spacing:2.6px;text-transform:uppercase;color:#7a8194;transition:color .3s}
+.tab-bio.active .slab-sub{color:var(--fire)}
+.mini-torch{position:absolute;top:7px;width:10px;height:15px;pointer-events:none}
+.mini-torch.tl{left:9px}.mini-torch.tr{right:9px}
+.mini-torch::before{content:"";position:absolute;bottom:0;left:3px;width:4px;height:7px;background:linear-gradient(180deg,#4a3a28,#241c12);border-radius:2px}
+.mini-flame{position:absolute;top:0;left:1px;width:8px;height:10px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff6d8 0 18%,var(--gold) 38%,var(--fire) 62%,rgba(255,80,30,0) 78%);filter:blur(.3px) drop-shadow(0 0 6px rgba(255,154,60,.8));animation:flick .19s ease-in-out infinite alternate;transform-origin:50% 100%}
+.mini-torch.tr .mini-flame{animation-duration:.23s;animation-delay:.08s}
+.tab-bio.active .mini-flame{filter:blur(.3px) drop-shadow(0 0 10px rgba(255,180,84,1))}
+@keyframes flick{from{transform:scaleY(1) skewX(-3deg)}to{transform:scaleY(1.18) skewX(4deg)}}
+main{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.panel{display:none;padding:34px 0 60px;position:relative}
+.panel.active{display:block;animation:panelIn .45s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel::before{content:"";position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:min(720px,90%);height:220px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tint) 14%,transparent),transparent 70%);pointer-events:none}
+.p-head{text-align:center;margin-bottom:30px;position:relative}
+.p-head .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--tint);font:700 10.5px/1 "Manrope";letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.p-head .eyebrow .ic{width:15px;height:15px}
+.p-head h2{font:600 clamp(28px,4.4vw,38px)/1.1 "Cormorant",serif;color:var(--silver);letter-spacing:1px}
+.p-head .sub{font:600 italic 15px/1.5 "Cormorant",serif;color:var(--mut);margin-top:6px;letter-spacing:.6px}
+.clan-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.clan-dots i{width:5px;height:5px;border-radius:50%;background:var(--red2);box-shadow:0 0 6px rgba(194,36,54,.7)}
+.clan-dots i:nth-child(2){transform:translateY(-3px)}
+.card{background:linear-gradient(180deg,rgba(26,29,51,.75),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);position:relative;transition:transform .25s,border-color .25s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 24px -10px color-mix(in srgb,var(--tint) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.07)}
+.card h3{display:flex;align-items:center;gap:9px;font:700 12px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--tint);margin-bottom:16px}
+.card h3 .ic{width:16px;height:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+[data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+[data-reveal].revealed{opacity:1;transform:none}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;gap:14px;padding:10px 8px;border-bottom:1px dashed #232741;border-radius:6px;transition:background .2s}
+.row:last-child{border-bottom:0}
+.row:hover{background:rgba(139,108,255,.06)}
+.row dt{color:var(--mut);font-weight:600;font-size:13px;flex:none}
+.row dd{text-align:right;font-weight:600;font-size:13.5px;color:var(--ink)}
+.row dd small{display:block;font-weight:500;color:var(--dim);font-size:11.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:rgba(139,108,255,.1);border:1px solid rgba(139,108,255,.3);font:600 12px/1 "Manrope";color:#c8b9ff;transition:.2s}
+.chip:hover{background:rgba(139,108,255,.2);transform:translateY(-1px)}
+.chip .ic{width:13px;height:13px}
+.quote{margin:26px 0 0;padding:24px 28px 24px 30px;border-left:3px solid;border-image:linear-gradient(180deg,var(--vio),var(--red2)) 1;background:linear-gradient(90deg,rgba(139,108,255,.07),transparent 65%);border-radius:0 14px 14px 0;font:600 italic clamp(17px,2.4vw,21px)/1.55 "Cormorant",serif;color:#cfd3e6;position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;right:14px;top:10px;width:44px;height:44px;background:radial-gradient(circle,rgba(139,108,255,.18),transparent 70%);border-radius:50%}
+.quote .q-rune{position:absolute;right:16px;bottom:12px;color:rgba(139,108,255,.4);width:14px;height:19px}
+.prose p{margin-bottom:14px;color:#c4c9dc}
+.prose p:last-child{margin-bottom:0}
+.prose p::first-letter{font-family:"Cormorant",serif;font-size:1.5em;color:var(--tint);font-weight:700}
+
+/* ============ ХАРАКТЕР — НОВЫЙ БЛОК ============ */
+.char-prologue{position:relative;padding:32px 34px 30px;overflow:hidden;background:linear-gradient(135deg,rgba(26,29,51,.9),rgba(16,18,38,.95)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.char-prologue::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 0% 0%,rgba(90,160,255,.08),transparent 60%),radial-gradient(70% 100% at 100% 100%,rgba(139,108,255,.07),transparent 60%);pointer-events:none}
+.char-prologue::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blu) 20%,var(--vio) 50%,var(--blu) 80%,transparent);opacity:.5}
+.char-prologue .char-eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 10px/1 "Manrope";letter-spacing:3.4px;text-transform:uppercase;color:var(--blu);margin-bottom:14px}
+.char-prologue .char-eyebrow .rune{width:12px;height:16px;color:var(--cyn);filter:drop-shadow(0 0 4px rgba(127,212,255,.5))}
+.char-prologue h3{font:600 clamp(22px,3.2vw,28px)/1.15 "Cormorant",serif;color:var(--silver);letter-spacing:1.2px;margin-bottom:16px}
+.char-prologue h3 em{font-style:italic;color:var(--blu);font-weight:500}
+.char-prologue .char-lead{font:500 15px/1.75 "Manrope";color:#c4c9dc;max-width:780px}
+.char-prologue .char-lead strong{color:var(--silver);font-weight:700}
+.char-prologue .char-lead .hl{color:var(--cyn);font-weight:600}
+.char-sigil{position:absolute;top:22px;right:22px;width:60px;height:60px;color:rgba(139,108,255,.18);pointer-events:none}
+
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.trait{position:relative;padding:24px 24px 22px;overflow:hidden}
+.trait::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--tint),transparent);opacity:.8}
+.trait .t-num{position:absolute;top:14px;right:18px;font:800 42px/1 "Cormorant",serif;color:rgba(139,108,255,.08);letter-spacing:-2px}
+.trait h4{display:flex;align-items:center;gap:10px;font:700 15px/1.25 "Cormorant",serif;color:var(--silver);letter-spacing:.6px;margin-bottom:14px}
+.trait h4 .t-ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(139,108,255,.08);border:1px solid rgba(139,108,255,.25);color:var(--blu);flex:none}
+.trait h4 .t-ic .ic{width:15px;height:15px}
+.trait p{font-size:13.5px;line-height:1.7;color:#c4c9dc;margin-bottom:10px}
+.trait p:last-child{margin-bottom:0}
+.trait .t-hl{color:var(--cyn);font-weight:600}
+.trait .t-em{color:var(--silver);font-style:italic;font-family:"Cormorant",serif;font-size:15px}
+.trait ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.trait ul li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#c4c9dc;line-height:1.6}
+.trait ul li .rune{width:12px;height:16px;margin-top:3px;color:var(--blu);flex:none;filter:drop-shadow(0 0 3px rgba(90,160,255,.4))}
+.trait.t-vio::before{background:linear-gradient(180deg,var(--vio),transparent)}
+.trait.t-vio h4 .t-ic{color:var(--vio);background:rgba(139,108,255,.08);border-color:rgba(139,108,255,.25)}
+.trait.t-vio ul li .rune{color:var(--vio);filter:drop-shadow(0 0 3px rgba(139,108,255,.5))}
+.trait.t-red::before{background:linear-gradient(180deg,var(--red),transparent)}
+.trait.t-red h4 .t-ic{color:var(--red);background:rgba(255,77,94,.08);border-color:rgba(255,77,94,.25)}
+.trait.t-red ul li .rune{color:var(--red);filter:drop-shadow(0 0 3px rgba(255,77,94,.5))}
+.trait.t-amb::before{background:linear-gradient(180deg,var(--amb),transparent)}
+.trait.t-amb h4 .t-ic{color:var(--amb);background:rgba(255,180,84,.08);border-color:rgba(255,180,84,.25)}
+.trait.t-amb ul li .rune{color:var(--amb);filter:drop-shadow(0 0 3px rgba(255,180,84,.5))}
+.trait.t-cyn::before{background:linear-gradient(180deg,var(--cyn),transparent)}
+.trait.t-cyn h4 .t-ic{color:var(--cyn);background:rgba(127,212,255,.08);border-color:rgba(127,212,255,.25)}
+.trait.t-cyn ul li .rune{color:var(--cyn);filter:drop-shadow(0 0 3px rgba(127,212,255,.5))}
+
+.patterns{margin-top:22px}
+.patterns-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.patterns-head .ph-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.patterns-head h3{font:700 11px/1 "Manrope";letter-spacing:3px;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.patterns-head h3 .rune{width:14px;height:19px;color:var(--blu);filter:drop-shadow(0 0 5px rgba(90,160,255,.5))}
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pat{text-align:center;padding:20px 14px 18px;background:linear-gradient(180deg,rgba(26,29,51,.6),rgba(16,18,38,.75));border:1px solid var(--line);border-radius:14px;transition:.25s;position:relative}
+.pat:hover{transform:translateY(-3px);border-color:var(--blu);box-shadow:0 14px 30px -14px rgba(90,160,255,.4)}
+.pat .p-ic{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;display:grid;place-items:center;background:rgba(90,160,255,.08);border:1px solid rgba(90,160,255,.25);color:var(--blu);transition:.25s}
+.pat .p-ic .ic{width:22px;height:22px}
+.pat:hover .p-ic{box-shadow:0 0 18px -4px rgba(90,160,255,.6);transform:scale(1.06)}
+.pat h4{font:700 13px/1.2 "Manrope";color:var(--silver);letter-spacing:.3px;margin-bottom:8px}
+.pat p{font-size:12.5px;line-height:1.6;color:var(--mut)}
+
+.inner-conflict{margin-top:22px;position:relative;padding:28px 32px;background:linear-gradient(135deg,rgba(194,36,54,.08),rgba(139,108,255,.06)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid rgba(194,36,54,.3);border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(194,36,54,.3),inset 0 1px 0 rgba(255,255,255,.04)}
+.inner-conflict::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),var(--vio),transparent);opacity:.6}
+.inner-conflict::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 100% 0%,rgba(255,77,94,.08),transparent 60%);pointer-events:none}
+.ic-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ic-head .ic-mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(194,36,54,.12);border:1px solid rgba(255,77,94,.3);color:var(--red);flex:none}
+.ic-head .ic-mark .ic{width:20px;height:20px}
+.ic-head h3{font:700 12px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--red);margin:0}
+.ic-head small{display:block;font:500 10.5px/1.4 "Manrope";color:var(--mut);letter-spacing:.4px;margin-top:4px;text-transform:none}
+.inner-conflict p{font:500 14.5px/1.75 "Manrope";color:#c4c9dc;max-width:820px}
+.inner-conflict p strong{color:var(--silver);font-weight:700}
+.inner-conflict p em{color:var(--red);font-style:italic;font-family:"Cormorant",serif;font-size:16px}
+
+.stats{display:flex;flex-direction:column;gap:14px}
+.stat .s-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:13px}
+.stat .s-head span:first-child{font-weight:700;color:#c4c9dc;letter-spacing:.3px}
+.s-val{font:700 12px/1 "Manrope";color:var(--mut)}
+.s-val b{font-size:15px;color:var(--silver)}
+.s-max{font:700 8.5px/1 "Manrope";letter-spacing:1.6px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,210,122,.5);padding:3px 6px;border-radius:5px;margin-left:7px;font-style:normal;box-shadow:0 0 8px rgba(255,210,122,.25)}
+.s-track{height:9px;border-radius:6px;background:#101223;border:1px solid #232741;position:relative;overflow:hidden}
+.s-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(7,7,15,.9) calc(10% - 1px) 10%)}
+.s-fill{display:block;height:100%;width:0;border-radius:6px;transition:width 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.t-low .s-fill{background:linear-gradient(90deg,var(--red2),var(--red))}
+.t-mid .s-fill{background:linear-gradient(90deg,#c77b2e,var(--amb))}
+.t-high .s-fill{background:linear-gradient(90deg,var(--blu),var(--vio))}
+.t-max .s-fill{background:linear-gradient(90deg,var(--vio),#b9a4ff);box-shadow:0 0 12px rgba(139,108,255,.8)}
+
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.skill{text-align:left}
+.skill .s-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;border:1px solid;transition:.25s}
+.skill .s-ic .ic{width:22px;height:22px}
+.skill h4{font:700 16px/1.2 "Cormorant",serif;letter-spacing:1px;color:var(--silver);margin-bottom:8px}
+.skill p{font-size:13px;color:var(--mut)}
+.skill.sk-vio .s-ic{color:var(--vio);border-color:rgba(139,108,255,.4);background:rgba(139,108,255,.09)}
+.skill.sk-red .s-ic{color:var(--red);border-color:rgba(255,77,94,.4);background:rgba(255,77,94,.08)}
+.skill.sk-blu .s-ic{color:var(--cyn);border-color:rgba(127,212,255,.4);background:rgba(127,212,255,.08)}
+.skill.sk-grn .s-ic{color:var(--ok);border-color:rgba(88,214,141,.4);background:rgba(88,214,141,.09)}
+.skill.sk-grn h4{color:#c8f5d8}
+.skill:hover .s-ic{box-shadow:0 0 18px -2px currentColor;transform:scale(1.06)}
+.skill.sk-grn .s-ic{position:relative;overflow:hidden}
+.skill.sk-grn .s-ic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(88,214,141,.25),transparent 70%);animation:regenPulse 2.4s ease-in-out infinite}
+@keyframes regenPulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+
+.weaknesses{margin-top:22px;position:relative}
+.weak-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.weak-head .wh-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.weak-head h3{font:700 11px/1 "Manrope";letter-spacing:3px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;text-shadow:0 0 10px rgba(255,77,94,.3)}
+.weak-head h3 .rune{width:14px;height:19px;color:var(--red);filter:drop-shadow(0 0 5px rgba(255,77,94,.6))}
+.weak-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.weak{position:relative;padding:22px 22px 20px;overflow:hidden;border:1px solid;background:linear-gradient(180deg,rgba(26,29,51,.75),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border-radius:16px;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s,box-shadow .3s}
+.weak::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75}
+.weak::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 100% at 100% 0%,var(--glow),transparent 60%);pointer-events:none;opacity:.6}
+.weak:hover{transform:translateY(-3px)}
+.weak .w-badge{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;font:800 9px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);padding:5px 9px;border-radius:6px;border:1px solid;background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.weak .w-badge i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:sealDot 2.2s ease-in-out infinite}
+@keyframes sealDot{0%,100%{opacity:.5}50%{opacity:1}}
+.weak .w-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;border:1px solid;background:var(--bg-ic);color:var(--accent);transition:.25s}
+.weak .w-ic .ic{width:22px;height:22px}
+.weak:hover .w-ic{box-shadow:0 0 18px -2px var(--accent);transform:scale(1.06)}
+.weak h4{font:700 15px/1.25 "Cormorant",serif;letter-spacing:.6px;color:var(--silver);margin-bottom:10px}
+.weak p{font-size:13px;line-height:1.7;color:#c4c9dc}
+.weak p strong{color:var(--silver);font-weight:700}
+.weak p em{font-style:italic;color:var(--accent);font-family:"Cormorant",serif;font-size:14.5px}
+.weak.w-death{--accent:#ff4d5e;--glow:rgba(255,77,94,.12);--bg-ic:rgba(255,77,94,.08);border-color:rgba(255,77,94,.35)}
+.weak.w-death:hover{box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 30px -8px rgba(255,77,94,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.weak.w-death .w-ic{border-color:rgba(255,77,94,.4)}
+.weak.w-sun{--accent:#ffb454;--glow:rgba(255,180,84,.14);--bg-ic:rgba(255,180,84,.08);border-color:rgba(255,180,84,.35)}
+.weak.w-sun:hover{box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 30px -8px rgba(255,180,84,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.weak.w-sun .w-ic{border-color:rgba(255,180,84,.4)}
+.weak.w-sun .w-ic{position:relative;overflow:hidden}
+.weak.w-sun .w-ic::after{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg,transparent,rgba(255,180,84,.35),transparent 40%);animation:sunSpin 8s linear infinite}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.eq-item{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.eq-item .ic{width:24px;height:24px;color:var(--tint)}
+.eq-item.gold-item .ic{color:var(--gold)}
+.eq-item p{font-size:13.5px;color:#c4c9dc}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.g-card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0c0d18;cursor:pointer;position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:border-color .25s,box-shadow .3s;box-shadow:0 16px 40px -20px #000}
+.g-card:hover{border-color:var(--vio);box-shadow:0 24px 50px -20px #000,0 0 30px -8px rgba(139,108,255,.45)}
+.g-card.is-drop{border-color:var(--cyn);box-shadow:0 0 0 2px rgba(127,212,255,.5),0 0 34px -6px rgba(127,212,255,.6)}
+.g-media{position:relative;aspect-ratio:3/4;background:radial-gradient(120% 90% at 50% 0%,#171a2e 0%,#0b0c16 70%);overflow:hidden}
+.g-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .6s ease;-webkit-user-drag:none;user-select:none}
+.g-card.is-ready .g-photo{opacity:1}
+.g-card.is-ready:hover .g-photo{transform:scale(1.035)}
+.g-empty{position:absolute;inset:12px;border:1.5px dashed rgba(139,108,255,.4);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(139,108,255,.03) 14px 28px);transition:border-color .25s,opacity .3s}
+.g-card:hover .g-empty{border-color:rgba(127,212,255,.6)}
+.g-card.is-ready .g-empty{display:none}
+.g-empty-inner{display:flex;flex-direction:column;align-items:center;gap:9px;max-width:280px;transition:opacity .2s}
+.g-card.is-loading .g-empty-inner{opacity:0}
+.g-empty .big-ic{width:40px;height:40px;color:var(--vio);opacity:.85;filter:drop-shadow(0 0 10px rgba(139,108,255,.5))}
+.g-num{font:800 9.5px/1 "Manrope";letter-spacing:3px;text-transform:uppercase;color:var(--cyn);border:1px solid rgba(127,212,255,.35);padding:5px 10px;border-radius:20px;background:rgba(127,212,255,.07)}
+.g-name{font:600 19px/1.2 "Cormorant",serif;color:var(--silver);letter-spacing:.6px}
+.g-hint{font:500 12px/1.6 "Manrope";color:var(--mut)}
+.g-hint code{font-size:10.5px}
+.g-err{display:none;font:600 11.5px/1.5 "Manrope";color:var(--bad)}
+.g-card.is-error .g-err{display:block}
+.g-card.is-error .g-empty{border-color:rgba(255,77,94,.5)}
+.g-pick{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:9px 16px;border-radius:9px;border:1px solid rgba(127,212,255,.45);background:rgba(127,212,255,.09);color:var(--cyn);font:700 12px/1 "Manrope";letter-spacing:.6px;transition:.2s}
+.g-pick:hover{background:rgba(127,212,255,.2);box-shadow:0 0 16px -4px rgba(127,212,255,.6);transform:translateY(-1px)}
+.g-pick .ic{width:14px;height:14px}
+.g-load{position:absolute;inset:0;display:none;place-items:center;z-index:2}
+.g-card.is-loading .g-load{display:grid}
+.g-load .rune{width:26px;height:34px;color:var(--cyn);animation:loadSpin 1.4s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(127,212,255,.7))}
+@keyframes loadSpin{0%{transform:rotate(0) scale(1);opacity:.6}50%{transform:rotate(180deg) scale(1.15);opacity:1}100%{transform:rotate(360deg) scale(1);opacity:.6}}
+.g-badge{position:absolute;top:10px;left:10px;z-index:3;display:none;align-items:center;gap:6px;font:800 9px/1 "Manrope";letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(20,16,8,.78);border:1px solid rgba(255,210,122,.5);padding:6px 9px;border-radius:7px;backdrop-filter:blur(4px);box-shadow:0 0 12px rgba(255,180,84,.25)}
+.g-badge i{width:5px;height:5px;border-radius:50%;background:var(--fire);box-shadow:0 0 6px var(--fire)}
+.g-card.is-preview.is-ready .g-badge{display:inline-flex}
+.g-replace{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(10,11,20,.78);border:1px solid var(--line2);color:var(--cyn);opacity:0;transition:.2s;backdrop-filter:blur(4px)}
+.g-replace .ic{width:15px;height:15px}
+.g-replace:hover{border-color:var(--cyn);color:#fff;box-shadow:0 0 14px -2px rgba(127,212,255,.6)}
+.g-card.is-ready:hover .g-replace,.g-card.is-ready:focus-within .g-replace{opacity:1}
+@media (hover:none){.g-card.is-ready .g-replace{opacity:1}}
+.g-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font:600 13px/1.3 "Manrope";color:#c4c9dc;background:linear-gradient(180deg,#141628,#0e101f);border-top:1px solid var(--line)}
+.g-card figcaption .ic{width:15px;height:15px;color:var(--dim);transition:color .2s,opacity .2s}
+.g-card .g-zoom{opacity:.35}
+.g-card.is-ready .g-zoom{opacity:1}
+.g-card.is-ready:hover figcaption .ic{color:var(--vio)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.feat h4{display:flex;align-items:center;gap:9px;font:700 14px/1.2 "Manrope";color:var(--silver);margin-bottom:10px}
+.feat h4 .ic{width:19px;height:19px;color:var(--tint)}
+.feat p{font-size:13px;color:var(--mut)}
+
+/* ============ ВКЛАДКА РАСЫ ============ */
+.race-prologue{position:relative;padding:34px 38px 32px;overflow:hidden;background:linear-gradient(135deg,rgba(61,15,36,.55),rgba(26,10,20,.9)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid rgba(177,66,116,.35);border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06),0 0 60px -20px rgba(255,92,148,.2)}
+.race-prologue::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 0% 0%,rgba(255,92,148,.1),transparent 60%),radial-gradient(70% 100% at 100% 100%,rgba(177,66,116,.1),transparent 60%);pointer-events:none}
+.race-prologue::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--race-glow) 20%,#fff 50%,var(--race-glow) 80%,transparent);opacity:.5}
+.race-sigil{position:absolute;top:22px;right:22px;width:64px;height:64px;color:rgba(255,92,148,.22);pointer-events:none;animation:sigilPulse 3.2s ease-in-out infinite}
+.race-prologue .rp-eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 10px/1 "Manrope";letter-spacing:3.4px;text-transform:uppercase;color:var(--race-glow);margin-bottom:14px}
+.race-prologue .rp-eyebrow .rune{width:12px;height:16px;color:#ffb8d4;filter:drop-shadow(0 0 4px rgba(255,92,148,.6))}
+.race-prologue h3{font:600 clamp(22px,3.2vw,28px)/1.15 "Cormorant",serif;color:var(--silver);letter-spacing:1.2px;margin-bottom:16px}
+.race-prologue h3 em{font-style:italic;color:var(--race-glow);font-weight:500}
+.race-prologue .rp-lead{font:500 15px/1.75 "Manrope";color:#d8c4d0;max-width:820px}
+.race-prologue .rp-lead strong{color:var(--silver);font-weight:700}
+.race-prologue .rp-lead .hl{color:var(--race-glow);font-weight:600}
+
+.race-section-head{display:flex;align-items:center;gap:12px;margin:32px 0 18px}
+.race-section-head .rsh-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.race-section-head h3{font:700 11px/1 "Manrope";letter-spacing:3px;text-transform:uppercase;color:var(--race-glow);display:flex;align-items:center;gap:10px;text-shadow:0 0 10px rgba(255,92,148,.35);white-space:nowrap}
+.race-section-head h3 .rune{width:14px;height:19px;color:var(--race-glow);filter:drop-shadow(0 0 5px rgba(255,92,148,.6))}
+
+.race-weak-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.race-weak{position:relative;padding:24px 24px 22px;overflow:hidden;border:1px solid rgba(255,77,94,.3);background:linear-gradient(180deg,rgba(61,15,36,.35),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border-radius:16px;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s,box-shadow .3s}
+.race-weak::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--race-glow),transparent);opacity:.6}
+.race-weak::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 100% at 100% 0%,rgba(255,92,148,.08),transparent 60%);pointer-events:none}
+.race-weak:hover{transform:translateY(-3px);box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 30px -8px rgba(255,92,148,.4)}
+.race-weak .rw-num{position:absolute;top:14px;right:18px;font:800 42px/1 "Cormorant",serif;color:rgba(255,92,148,.12);letter-spacing:-2px}
+.race-weak .rw-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:rgba(255,92,148,.08);border:1px solid rgba(255,92,148,.35);color:var(--race-glow);transition:.25s}
+.race-weak .rw-ic .ic{width:22px;height:22px}
+.race-weak:hover .rw-ic{box-shadow:0 0 18px -2px rgba(255,92,148,.6);transform:scale(1.06)}
+.race-weak h4{font:700 16px/1.25 "Cormorant",serif;letter-spacing:.6px;color:var(--silver);margin-bottom:10px}
+.race-weak p{font-size:13.5px;line-height:1.7;color:#d8c4d0}
+.race-weak p strong{color:var(--silver);font-weight:700}
+.race-weak p em{font-style:italic;color:var(--race-glow);font-family:"Cormorant",serif;font-size:14.5px}
+
+.mortality{margin-top:18px;padding:20px 26px;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,rgba(61,15,36,.4),rgba(26,10,20,.55));border:1px solid rgba(177,66,116,.35);border-radius:14px;position:relative;overflow:hidden}
+.mortality::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--race-glow),transparent)}
+.mortality .m-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:rgba(255,92,148,.1);border:1px solid rgba(255,92,148,.35);color:var(--race-glow);flex:none}
+.mortality .m-ic .ic{width:24px;height:24px}
+.mortality .m-text{flex:1;min-width:0}
+.mortality .m-label{font:800 10px/1 "Manrope";letter-spacing:2.6px;text-transform:uppercase;color:var(--race-glow);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.mortality .m-label i{width:6px;height:6px;border-radius:50%;background:var(--race-glow);box-shadow:0 0 8px var(--race-glow);animation:sealDot 2.2s ease-in-out infinite}
+.mortality .m-title{font:600 17px/1.3 "Cormorant",serif;color:var(--silver);letter-spacing:.4px;margin-bottom:4px}
+.mortality .m-desc{font-size:13px;color:#c4b8c0}
+
+.magic-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.magic{position:relative;padding:26px 26px 24px;overflow:hidden;border:1px solid;background:linear-gradient(180deg,rgba(26,29,51,.75),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border-radius:16px;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s,box-shadow .3s}
+.magic::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75}
+.magic::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 100% at 100% 0%,var(--glow),transparent 60%);pointer-events:none;opacity:.6}
+.magic:hover{transform:translateY(-3px)}
+.magic .m-badge{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;font:800 9px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);padding:5px 9px;border-radius:6px;border:1px solid;background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.magic .m-badge i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:sealDot 2.2s ease-in-out infinite}
+.magic .m-ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;border:1px solid;background:var(--bg-ic);color:var(--accent);transition:.25s}
+.magic .m-ic .ic{width:24px;height:24px}
+.magic:hover .m-ic{box-shadow:0 0 18px -2px var(--accent);transform:scale(1.06)}
+.magic h4{font:700 18px/1.2 "Cormorant",serif;letter-spacing:.6px;color:var(--silver);margin-bottom:10px}
+.magic .m-desc{font-size:13.5px;line-height:1.7;color:#d8c4d0;margin-bottom:14px}
+.magic .m-desc strong{color:var(--silver);font-weight:700}
+.magic .m-balance{padding:12px 14px;background:rgba(0,0,0,.3);border-left:2px solid var(--accent);border-radius:0 8px 8px 0}
+.magic .m-balance-label{font:800 9px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.magic .m-balance-label .rune{width:10px;height:14px;color:var(--accent);filter:drop-shadow(0 0 3px var(--accent))}
+.magic .m-balance p{font:500 12.5px/1.6 "Manrope";color:#c4b8c0;margin:0}
+.magic .m-balance p em{color:var(--accent);font-style:italic}
+.magic.m-soul{--accent:#b14274;--glow:rgba(177,66,116,.12);--bg-ic:rgba(177,66,116,.1);border-color:rgba(177,66,116,.35)}
+.magic.m-soul:hover{box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 30px -8px rgba(177,66,116,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.magic.m-soul .m-ic{border-color:rgba(177,66,116,.4)}
+.magic.m-shadow{--accent:#8b6cff;--glow:rgba(139,108,255,.12);--bg-ic:rgba(139,108,255,.1);border-color:rgba(139,108,255,.35)}
+.magic.m-shadow:hover{box-shadow:0 20px 44px -18px rgba(0,0,0,1),0 0 30px -8px rgba(139,108,255,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+.magic.m-shadow .m-ic{border-color:rgba(139,108,255,.4)}
+
+.life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.life{padding:18px 18px 16px;background:linear-gradient(180deg,rgba(26,29,51,.6),rgba(16,18,38,.75));border:1px solid var(--line);border-radius:14px;transition:.25s;position:relative}
+.life:hover{transform:translateY(-3px);border-color:var(--race-glow);box-shadow:0 14px 30px -14px rgba(255,92,148,.35)}
+.life .l-ic{width:38px;height:38px;margin-bottom:12px;border-radius:10px;display:grid;place-items:center;background:rgba(255,92,148,.08);border:1px solid rgba(255,92,148,.25);color:var(--race-glow)}
+.life .l-ic .ic{width:19px;height:19px}
+.life h4{font:700 13px/1.2 "Manrope";color:var(--silver);letter-spacing:.3px;margin-bottom:8px}
+.life p{font-size:12.5px;line-height:1.6;color:var(--mut)}
+.life p strong{color:#d8c4d0;font-weight:600}
+
+.flaws-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.flaw{position:relative;padding:22px 22px 20px;overflow:hidden;border:1px solid;background:linear-gradient(180deg,rgba(26,29,51,.75),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border-radius:16px;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+.flaw::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7}
+.flaw .fl-badge{position:absolute;top:14px;right:16px;display:inline-flex;align-items:center;gap:6px;font:800 9px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--accent);padding:5px 9px;border-radius:6px;border:1px solid;background:rgba(0,0,0,.35);backdrop-filter:blur(4px)}
+.flaw .fl-badge i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:sealDot 2.2s ease-in-out infinite}
+.flaw .fl-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;border:1px solid;background:var(--bg-ic);color:var(--accent)}
+.flaw .fl-ic .ic{width:22px;height:22px}
+.flaw h4{font:700 15px/1.25 "Cormorant",serif;letter-spacing:.6px;color:var(--silver);margin-bottom:12px}
+.flaw ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.flaw ul li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#d8c4d0;line-height:1.6}
+.flaw ul li .rune{width:12px;height:16px;margin-top:3px;color:var(--accent);flex:none;filter:drop-shadow(0 0 3px var(--accent))}
+.flaw.fl-phys{--accent:#ffb454;--bg-ic:rgba(255,180,84,.08);border-color:rgba(255,180,84,.3)}
+.flaw.fl-phys .fl-ic{border-color:rgba(255,180,84,.4)}
+.flaw.fl-ment{--accent:#8b6cff;--bg-ic:rgba(139,108,255,.08);border-color:rgba(139,108,255,.3)}
+.flaw.fl-ment .fl-ic{border-color:rgba(139,108,255,.4)}
+
+.fears{margin-top:22px;position:relative;padding:28px 32px;background:linear-gradient(135deg,rgba(61,15,36,.45),rgba(13,14,26,.9)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid rgba(255,92,148,.3);border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04)}
+.fears::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--race-glow),transparent);opacity:.6}
+.fears::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 100% 0%,rgba(255,92,148,.1),transparent 60%);pointer-events:none}
+.fears-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.fears-head .fh-mark{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(255,92,148,.12);border:1px solid rgba(255,92,148,.3);color:var(--race-glow);flex:none}
+.fears-head .fh-mark .ic{width:20px;height:20px}
+.fears-head h3{font:700 12px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--race-glow);margin:0}
+.fears-head small{display:block;font:500 10.5px/1.4 "Manrope";color:var(--mut);letter-spacing:.4px;margin-top:4px;text-transform:none}
+.fears-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fear-item{padding:16px 18px;background:rgba(0,0,0,.3);border-left:2px solid var(--race-glow);border-radius:0 10px 10px 0;display:flex;gap:12px;align-items:flex-start}
+.fear-item .rune{width:14px;height:19px;color:var(--race-glow);flex:none;filter:drop-shadow(0 0 4px rgba(255,92,148,.6));margin-top:2px}
+.fear-item p{font:500 13.5px/1.6 "Manrope";color:#d8c4d0;margin:0}
+.fear-item p strong{color:var(--silver);font-weight:700}
+
+.gov-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gov{padding:22px 24px;background:linear-gradient(180deg,rgba(26,29,51,.7),rgba(16,18,38,.85)),var(--noise);background-blend-mode:normal,soft-light;border:1px solid var(--line);border-radius:16px;position:relative;transition:.25s}
+.gov:hover{transform:translateY(-3px);border-color:var(--race-glow);box-shadow:0 14px 34px -18px rgba(0,0,0,.9),0 0 24px -10px rgba(255,92,148,.25)}
+.gov .g-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:rgba(255,92,148,.08);border:1px solid rgba(255,92,148,.3);color:var(--race-glow)}
+.gov .g-ic .ic{width:22px;height:22px}
+.gov h4{font:700 15px/1.25 "Cormorant",serif;letter-spacing:.6px;color:var(--silver);margin-bottom:10px}
+.gov p{font-size:13.5px;line-height:1.7;color:#d8c4d0}
+.gov p strong{color:var(--silver);font-weight:700}
+.gov p em{font-style:italic;color:var(--race-glow);font-family:"Cormorant",serif;font-size:14.5px}
+
+.lifespan{margin-top:18px;padding:22px 28px;display:flex;align-items:center;gap:22px;background:linear-gradient(90deg,rgba(61,15,36,.4),rgba(139,108,255,.08));border:1px solid rgba(177,66,116,.35);border-radius:14px;position:relative;overflow:hidden}
+.lifespan::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--race-glow),var(--vio))}
+.lifespan .ls-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,92,148,.1);border:1px solid rgba(255,92,148,.35);color:var(--race-glow);flex:none}
+.lifespan .ls-ic .ic{width:26px;height:26px}
+.lifespan .ls-body{flex:1;min-width:0}
+.lifespan .ls-label{font:800 10px/1 "Manrope";letter-spacing:2.6px;text-transform:uppercase;color:var(--race-glow);margin-bottom:8px}
+.lifespan .ls-nums{display:flex;gap:24px;flex-wrap:wrap}
+.lifespan .ls-item{display:flex;flex-direction:column;gap:3px}
+.lifespan .ls-num{font:700 22px/1 "Cormorant",serif;color:var(--silver);letter-spacing:.5px}
+.lifespan .ls-num em{font-style:normal;color:var(--race-glow)}
+.lifespan .ls-cap{font:500 11px/1.3 "Manrope";color:var(--mut);letter-spacing:.3px}
+
+.race-quote{margin:26px 0 0;padding:24px 28px 24px 30px;border-left:3px solid;border-image:linear-gradient(180deg,var(--race-glow),var(--race2)) 1;background:linear-gradient(90deg,rgba(255,92,148,.07),transparent 65%);border-radius:0 14px 14px 0;font:600 italic clamp(17px,2.4vw,21px)/1.55 "Cormorant",serif;color:#e8d4de;position:relative;overflow:hidden}
+.race-quote::after{content:"";position:absolute;right:14px;top:10px;width:44px;height:44px;background:radial-gradient(circle,rgba(255,92,148,.2),transparent 70%);border-radius:50%}
+.race-quote .q-rune{position:absolute;right:16px;bottom:12px;color:rgba(255,92,148,.45);width:14px;height:19px}
+
+#panel-biography{padding-top:44px}
+.dungeon{display:grid;grid-template-columns:68px 1fr 68px;grid-template-rows:auto 1fr auto;position:relative;isolation:isolate;filter:drop-shadow(0 34px 44px rgba(0,0,0,.65))}
+.stone-surface{background:linear-gradient(180deg,#4d5468 0%,var(--stone1) 10%,var(--stone2) 52%,var(--stone3) 100%),var(--mottle);background-blend-mode:normal,soft-light}
+.lintel{grid-column:1/-1;grid-row:1;position:relative;z-index:4;padding:26px 90px 20px;text-align:center;clip-path:polygon(1.2% 14%,3% 0,97.5% 3%,100% 16%,99.4% 86%,97% 100%,2.5% 97%,0 84%);box-shadow:inset 0 3px 0 rgba(255,255,255,.13),inset 0 -4px 8px rgba(0,0,0,.7),inset 4px 0 6px rgba(255,255,255,.04),inset -5px 0 9px rgba(0,0,0,.5)}
+.lintel .l-eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;font:700 9.5px/1 "Manrope";letter-spacing:3.6px;text-transform:uppercase;color:#9a8a6a;margin-bottom:8px}
+.lintel .l-eyebrow .rune{width:10px;height:14px;color:#7a8194}
+.lintel h2{font:400 clamp(24px,4vw,32px)/1.1 "Underdog",cursive;letter-spacing:4px;color:#d3d8e6;text-shadow:0 1px 0 rgba(255,255,255,.1),0 -2px 2px rgba(0,0,0,.9)}
+.lintel .l-sub{font:600 italic 14px/1.5 "Cormorant",serif;color:#a8aec2;margin-top:5px;letter-spacing:.8px}
+.keystone{position:absolute;left:50%;top:-13px;transform:translateX(-50%);width:52px;height:38px;clip-path:polygon(8% 0,92% 4%,100% 100%,0 96%);background:linear-gradient(180deg,#5a6178,#333846),var(--mottle);background-blend-mode:normal,soft-light;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -3px 5px rgba(0,0,0,.7);display:grid;place-items:center;z-index:5}
+.keystone .ic{width:20px;height:20px;color:var(--amb);filter:drop-shadow(0 0 6px rgba(255,180,84,.6))}
+.lintel-chain{position:absolute;top:96%;width:17px;height:104px;z-index:3;opacity:.95;filter:drop-shadow(0 3px 3px rgba(0,0,0,.7));transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite alternate}
+.lintel-chain.lc-l{left:30px}.lintel-chain.lc-r{right:30px;animation-delay:1.2s;animation-duration:6.4s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.pillar{grid-row:2;position:relative;z-index:3;background:radial-gradient(90px 130px at 100% 150px,rgba(255,154,60,.14),transparent 70%),repeating-linear-gradient(0deg,transparent 0 82px,rgba(0,0,0,.4) 82px 85px,rgba(255,255,255,.05) 85px 87px),linear-gradient(90deg,#20232e,#3d4250 22%,#4a5060 38%,#383d4b 62%,#262a35 86%,#181b23),var(--mottle);background-blend-mode:normal,normal,normal,soft-light;box-shadow:inset 3px 0 0 rgba(255,255,255,.07),inset -4px 0 8px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,255,255,.06)}
+.pillar.p-right{background:radial-gradient(90px 130px at 0% 210px,rgba(255,154,60,.14),transparent 70%),repeating-linear-gradient(0deg,transparent 0 96px,rgba(0,0,0,.4) 96px 99px,rgba(255,255,255,.05) 99px 101px),linear-gradient(90deg,#181b23,#262a35 14%,#383d4b 38%,#4a5060 62%,#3d4250 78%,#20232e),var(--mottle);background-blend-mode:normal,normal,normal,soft-light;box-shadow:inset -3px 0 0 rgba(255,255,255,.07),inset 4px 0 8px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,255,255,.06)}
+.pillar::before,.pillar::after{content:"";position:absolute;left:-6px;right:-6px;height:22px;z-index:4;background:linear-gradient(180deg,#565d70,#2b2f3a),var(--mottle);background-blend-mode:normal,soft-light;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -3px 5px rgba(0,0,0,.7),0 4px 8px rgba(0,0,0,.5)}
+.pillar::before{top:0}
+.pillar::after{bottom:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 -2px 4px rgba(0,0,0,.7),0 -4px 8px rgba(0,0,0,.5)}
+.p-moss{position:absolute;bottom:22px;left:0;right:0;height:90px;background:radial-gradient(40px 26px at 30% 100%,rgba(111,143,90,.34),transparent 70%),radial-gradient(34px 20px at 78% 92%,rgba(91,124,74,.28),transparent 70%);pointer-events:none}
+.p-crack{position:absolute;inset:22px 0;width:100%;height:calc(100% - 44px);pointer-events:none}
+.rune-strip{position:absolute;top:34px;bottom:34px;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;z-index:2}
+.rune-strip .rune{width:15px;height:20px;color:#565d70;filter:drop-shadow(0 1px 0 rgba(255,255,255,.07)) drop-shadow(0 -1px 1px rgba(0,0,0,.8))}
+.rune-strip .rune.lit{color:var(--amb);opacity:.18}
+.dungeon.entered .rune-strip .rune.lit{animation:runeOn .5s calc(.55s + var(--i)*.08s) both,runeFlick 3.2s calc(1.4s + var(--i)*.31s) ease-in-out infinite}
+@keyframes runeOn{from{opacity:.18;filter:none}to{opacity:1;filter:drop-shadow(0 0 6px rgba(255,180,84,.85))}}
+.d-torch{position:absolute;top:118px;width:26px;height:60px;z-index:7}
+.p-left .d-torch{right:-13px}
+.p-right .d-torch{left:-13px;top:178px}
+.d-torch .bracket{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:16px;height:12px;clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);background:linear-gradient(180deg,#4a4f5e,#191c24);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.d-torch .stick{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:7px;height:24px;border-radius:3px;background:linear-gradient(180deg,#5a4630,#241c12)}
+.flame{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);width:17px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 74%,#fff6d8 0 16%,var(--gold) 36%,var(--fire) 60%,rgba(255,80,30,0) 78%);filter:blur(.4px);transform-origin:50% 100%;opacity:0}
+.flame::before{content:"";position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:7px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,#fff 0 30%,#ffe9b0 60%,transparent 80%)}
+.t-glow{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,154,60,.34),transparent 65%);opacity:0;pointer-events:none}
+.dungeon.entered .flame{animation:ignite .55s var(--e,.5s) both,flick .18s calc(var(--e,.5s) + .55s) ease-in-out infinite alternate}
+.dungeon.entered .t-glow{animation:glowOn .6s var(--e,.5s) both,glowPulse 1.7s calc(var(--e,.5s) + .6s) ease-in-out infinite}
+@keyframes ignite{0%{opacity:0;transform:translateX(-50%) scale(.1)}60%{opacity:1;transform:translateX(-50%) scale(1.3)}100%{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes glowOn{from{opacity:0}to{opacity:1}}
+@keyframes glowPulse{0%,100%{opacity:.85;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.spark{position:absolute;bottom:44px;left:50%;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0}
+.dungeon.entered .spark{animation:sparkUp 1.7s calc(var(--e,.5s) + .8s) ease-out infinite}
+.spark.s2{animation-delay:calc(var(--e,.5s) + 1.6s)!important;left:38%}
+@keyframes sparkUp{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(7px,-34px)}}
+.d-hall{grid-row:2;grid-column:2;position:relative;padding:34px 34px 40px;background:radial-gradient(120% 60% at 50% 0%,rgba(255,154,60,.05),transparent 60%),repeating-linear-gradient(0deg,transparent 0 54px,rgba(0,0,0,.28) 54px 56px),repeating-linear-gradient(90deg,transparent 0 94px,rgba(0,0,0,.2) 94px 96px),linear-gradient(180deg,#13151f 0%,#10121a 55%,#0c0e15 100%),var(--mottle);background-blend-mode:normal,normal,normal,normal,soft-light;box-shadow:inset 0 14px 26px -12px rgba(0,0,0,.9),inset 0 -12px 24px -10px rgba(0,0,0,.85)}
+.d-hall::before{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 40%,transparent 55%,rgba(4,5,9,.55) 100%);pointer-events:none;z-index:1}
+.pool{position:absolute;width:240px;height:320px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,154,60,.11),transparent 65%);pointer-events:none;z-index:1;opacity:0}
+.pool.pool-l{left:-60px;top:60px}
+.pool.pool-r{right:-60px;top:120px}
+.dungeon.entered .pool{animation:glowOn .8s .7s both,poolFlick 2.3s 1.5s ease-in-out infinite}
+.pool.pool-r{animation-delay:.9s,2.1s!important}
+@keyframes poolFlick{0%,100%{opacity:.8}38%{opacity:1}62%{opacity:.7}80%{opacity:.95}}
+.fog{position:absolute;bottom:-14px;width:70%;height:130px;background:radial-gradient(ellipse,rgba(150,160,200,.1),transparent 70%);filter:blur(16px);pointer-events:none;z-index:1}
+.fog.f1{left:-8%;animation:fogDrift 26s ease-in-out infinite alternate}
+.fog.f2{right:-10%;bottom:30px;animation:fogDrift 33s ease-in-out infinite alternate-reverse}
+@keyframes fogDrift{from{transform:translateX(0)}to{transform:translateX(14%)}}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.d-content{position:relative;z-index:2}
+.ent{opacity:0}
+.dungeon.entered .ent{animation:entIn .6s cubic-bezier(.2,.7,.2,1) var(--e,0s) both}
+@keyframes entIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.dungeon.entered .lintel.ent{animation-name:entDrop}
+@keyframes entDrop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.dungeon.entered .pillar.p-left.ent{animation-name:entL}
+.dungeon.entered .pillar.p-right.ent{animation-name:entR}
+@keyframes entL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes entR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.door-zone{padding-top:78px;position:relative}
+.door{width:min(560px,100%);margin:0 auto;position:relative;padding:86px 28px 30px;text-align:center;clip-path:polygon(2% 3%,5% 0,95% 1%,100% 4%,99% 96%,96% 100%,4% 99%,0 95%);box-shadow:inset 0 3px 0 rgba(255,255,255,.12),inset 0 -5px 10px rgba(0,0,0,.7),inset 5px 0 8px rgba(255,255,255,.04),inset -6px 0 10px rgba(0,0,0,.55)}
+.door h3{font:400 21px/1.2 "Underdog",cursive;letter-spacing:3px;color:#d3d8e6;text-shadow:0 1px 0 rgba(255,255,255,.09),0 -2px 2px rgba(0,0,0,.9);margin-bottom:16px}
+.carved{color:#c3c9d9;text-shadow:0 1px 0 rgba(255,255,255,.06),0 -1px 1px rgba(0,0,0,.85);font-size:14px;max-width:400px;margin:0 auto 18px}
+.seal-status{display:inline-flex;align-items:center;gap:9px;font:700 11.5px/1 "Manrope";letter-spacing:2.4px;text-transform:uppercase;color:var(--amb);padding:9px 16px;border:1px solid rgba(255,180,84,.35);border-radius:9px;background:rgba(255,154,60,.07);text-shadow:0 0 10px rgba(255,180,84,.4)}
+.seal-status .ic{width:14px;height:14px}
+.seal-status i{width:6px;height:6px;border-radius:50%;background:var(--fire);box-shadow:0 0 8px var(--fire);animation:sealDot 2.2s ease-in-out infinite}
+.wax{position:absolute;bottom:18px;left:20px;width:36px;height:36px;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 36% 32%,#ff5a6c,#c22436 55%,#6e1220);box-shadow:inset 0 2px 3px rgba(255,255,255,.3),inset 0 -3px 5px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.6);display:grid;place-items:center}
+.wax .rune{width:12px;height:16px;color:rgba(255,220,180,.85);stroke-width:3}
+.attempts{margin-top:14px;font:600 11px/1 "Manrope";letter-spacing:1.4px;color:#8a90a8}
+.attempts b{color:var(--amb)}
+.door-chains{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);z-index:3;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.75))}
+.door-chains.rattling{animation:rattle .5s ease}
+@keyframes rattle{0%,100%{transform:translate(0,0) rotate(0)}20%{transform:translate(-2px,1px) rotate(-.5deg)}40%{transform:translate(2px,-1px) rotate(.5deg)}60%{transform:translate(-2px,0) rotate(-.4deg)}80%{transform:translate(1px,1px) rotate(.3deg)}}
+.seal{position:absolute;top:-72px;left:50%;transform:translateX(-50%);width:140px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px}
+.seal svg{width:132px;height:132px;overflow:visible;transition:filter .3s;filter:drop-shadow(0 0 10px rgba(255,180,84,.25)) drop-shadow(0 6px 10px rgba(0,0,0,.7));animation:sealPulse 4s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(255,180,84,.2)) drop-shadow(0 6px 10px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 18px rgba(255,180,84,.5)) drop-shadow(0 6px 10px rgba(0,0,0,.7))}}
+.seal:hover svg{filter:drop-shadow(0 0 26px rgba(255,180,84,.85)) drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.seal:active svg{transform:scale(.96)}
+.seal-runes{transform-origin:70px 70px;animation:sealSpin 80s linear infinite}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
+.seal .s-cap{font:700 8.5px/1 "Manrope";letter-spacing:2.6px;text-transform:uppercase;color:#9a8a6a}
+.seal.flare svg{animation:sealFlare .7s ease}
+@keyframes sealFlare{0%{filter:drop-shadow(0 0 10px rgba(255,180,84,.3))}35%{filter:drop-shadow(0 0 40px rgba(255,210,122,1))}100%{filter:drop-shadow(0 0 12px rgba(255,180,84,.3))}}
+.niche-zone{width:min(560px,100%);margin:36px auto 0}
+.niche{padding:13px 13px 15px;clip-path:polygon(1.5% 6%,4% 0,96% 2%,100% 7%,99% 94%,96% 100%,3% 98%,0 93%);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),inset 0 -4px 8px rgba(0,0,0,.7)}
+.niche-head{text-align:center;font:400 16px/1.2 "Underdog",cursive;letter-spacing:2.6px;color:#c3c9d9;text-shadow:0 1px 0 rgba(255,255,255,.08),0 -1px 1px rgba(0,0,0,.9);margin-bottom:11px}
+.niche-in{position:relative;border-radius:120px 120px 10px 10px;background:radial-gradient(120% 110% at 50% 0%,#1a1d29 0%,#0a0c12 72%);box-shadow:inset 0 12px 30px rgba(0,0,0,.95),inset 0 -2px 0 rgba(255,255,255,.04);min-height:216px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 30px 30px;overflow:hidden}
+.niche-in::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.05;pointer-events:none}
+.niche-dash{font:600 58px/1 "Cormorant",serif;color:#4d5468;text-shadow:0 1px 0 rgba(255,255,255,.07),0 -2px 2px rgba(0,0,0,.9);margin-bottom:12px}
+.niche-note{font-size:12.5px;color:#7a8194;max-width:320px}
+.niche.lit .niche-in{background:radial-gradient(120% 110% at 78% 88%,rgba(255,154,60,.12),#14161f 45%,#0a0c12 75%)}
+.candle{position:absolute;right:20px;bottom:14px;width:32px;height:56px;z-index:2}
+.candle .wax-b{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:13px;height:27px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#cfc6b2,#efe8d6 45%,#b8ae97);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.candle .wick{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:2px;height:5px;background:#241c12}
+.candle .flame{bottom:30px;width:10px;height:15px;opacity:0;transition:opacity .3s}
+.candle .t-glow{bottom:14px;width:56px;height:56px;opacity:0;transition:opacity .4s}
+.niche.lit .candle .flame{opacity:1;animation:flick .2s ease-in-out infinite alternate}
+.niche.lit .candle .t-glow{opacity:1;animation:glowPulse 1.8s ease-in-out infinite}
+.candle:hover .wick{background:var(--fire)}
+.wall-quote{margin:34px auto 6px;position:relative;padding:28px 64px;background:linear-gradient(180deg,#191c26,#12141d),var(--mottle);background-blend-mode:normal,soft-light;border:1px solid #2a2e3c;border-radius:6px;box-shadow:inset 0 2px 0 rgba(255,255,255,.05),inset 0 -3px 8px rgba(0,0,0,.6);overflow:hidden;text-align:center}
+.wall-quote p{font:600 italic clamp(17px,2.6vw,22px)/1.6 "Cormorant",serif;color:#e6d9c4;text-shadow:0 0 16px rgba(255,180,84,.2),0 -1px 1px rgba(0,0,0,.8)}
+.wall-quote::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,180,84,.07) 48%,transparent 62%);background-size:260% 100%;animation:sweep 6.5s linear infinite;pointer-events:none}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-130% 0}}
+.wq-runes{position:absolute;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;color:rgba(255,180,84,.4)}
+.wq-runes.left{left:20px}.wq-runes.right{right:20px}
+.wq-runes .rune{width:13px;height:18px}
+.d-floor{grid-column:1/-1;grid-row:3;height:46px;position:relative;z-index:3;background:radial-gradient(70px 16px at 12% 0%,rgba(255,154,60,.1),transparent 70%),radial-gradient(70px 16px at 88% 0%,rgba(255,154,60,.1),transparent 70%),repeating-linear-gradient(90deg,transparent 0 88px,rgba(0,0,0,.35) 88px 90px),linear-gradient(180deg,#171a23,#0a0c12);border-top:1px solid rgba(255,255,255,.06);box-shadow:inset 0 6px 10px -4px rgba(0,0,0,.8);clip-path:polygon(0 0,100% 0,99.2% 100%,0.8% 96%)}
+.ripple{position:absolute;bottom:12px;width:26px;height:9px;border:1.5px solid rgba(127,212,255,.55);border-radius:50%;pointer-events:none;animation:ripple .95s ease-out forwards}
+@keyframes ripple{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.6)}}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 20px 34px;text-align:center;background:rgba(10,11,20,.6)}
+.f-runes{display:flex;justify-content:center;gap:14px;color:#3c415c;margin-bottom:12px}
+.f-runes .rune{width:12px;height:16px}
+footer p{font:600 12px/1.6 "Manrope";color:var(--dim);letter-spacing:.6px}
+footer p b{color:var(--mut)}
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.lb-back{position:absolute;inset:0;background:rgba(5,5,12,.85);backdrop-filter:blur(8px)}
+.lb-fig{position:relative;z-index:1;width:min(720px,94vw);max-height:88vh;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 40px 90px -20px #000,0 0 50px -10px rgba(139,108,255,.4);animation:lbIn .35s cubic-bezier(.2,.7,.2,1) both;background:#0c0d18}
+@keyframes lbIn{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+.lb-art{overflow:auto;min-height:0;background:#08090f}
+.lb-art::-webkit-scrollbar{width:8px}
+.lb-art img{width:100%;height:auto;display:block}
+.lb-fig figcaption{padding:14px 18px;font:600 14px/1.4 "Manrope";color:var(--silver);background:linear-gradient(180deg,#141628,#0e101f);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb-close{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--mut);transition:.2s;flex:none}
+.lb-close:hover{color:#fff;border-color:var(--red);background:rgba(255,77,94,.12)}
+body.lb-open{overflow:hidden}
+.toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:110;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(480px,92vw)}
+.toast{display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:11px;background:linear-gradient(180deg,#2b2f3a,#1c1f29),var(--mottle);background-blend-mode:normal,soft-light;border:1px solid #3a3f4d;color:#d3d8e6;font:600 12.5px/1.45 "Manrope";box-shadow:0 14px 34px -10px #000,inset 0 1px 0 rgba(255,255,255,.1);animation:toastIn .35s cubic-bezier(.2,.7,.2,1) both;text-align:left}
+.toast .rune{width:12px;height:16px;color:var(--amb);filter:drop-shadow(0 0 5px rgba(255,180,84,.6))}
+.toast.out{animation:toastOut .3s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.95)}}
+@media (max-width:900px){
+  .tabbar-in{overflow-x:auto;align-items:flex-end;padding-bottom:8px}
+  .tab{flex:none}
+  .grid2,.skills,.features,.equip,.gallery,.trait-grid,.pat-grid,.race-weak-grid,.magic-grid,.flaws-grid,.gov-grid,.fears-list,.weak-grid{grid-template-columns:1fr}
+  .life-grid{grid-template-columns:1fr 1fr}
+  .gallery{max-width:460px;margin-left:auto;margin-right:auto}
+  #vol{display:none}
+  .dungeon{grid-template-columns:44px 1fr 44px}
+  .d-hall{padding:26px 20px 34px}
+  .lintel{padding:24px 56px 18px}
+  .rune-strip .rune{width:12px;height:16px}
+  .d-torch{transform:scale(.8)}
+  .p-left .d-torch{right:-11px}
+  .p-right .d-torch{left:-11px}
+}
+@media (max-width:640px){
+  .brand small{display:none}
+  .brand h1{font-size:16px}
+  .p-sub span:first-child{display:none}
+  .player{gap:8px;padding-right:8px}
+  .dungeon{grid-template-columns:20px 1fr 20px}
+  .pillar::before,.pillar::after{left:-3px;right:-3px;height:14px}
+  .rune-strip,.d-torch,.lintel-chain,.p-crack{display:none}
+  .p-moss{height:56px}
+  .lintel{padding:20px 30px 14px}
+  .lintel h2{letter-spacing:2px}
+  .keystone{width:40px;height:28px;top:-9px}
+  .keystone .ic{width:15px;height:15px}
+  .d-hall{padding:22px 14px 28px}
+  .door{padding:74px 18px 26px}
+  .seal{width:112px;top:-58px}
+  .seal svg{width:104px;height:104px}
+  .door-zone{padding-top:64px}
+  .wall-quote{padding:22px 40px}
+  .wq-runes.left{left:10px}.wq-runes.right{right:10px}
+  .tab-bio{min-width:170px;padding:8px 24px 7px}
+  .slab-label{font-size:14px}
+  .moon{opacity:.55}
+  .life-grid{grid-template-columns:1fr}
+  .race-prologue{padding:24px 20px}
+  .race-weak,.magic,.flaw,.gov{padding:20px 18px}
+  .fears{padding:22px 20px}
+  .lifespan{flex-direction:column;align-items:flex-start;gap:14px;padding:20px 22px}
+  .char-prologue{padding:24px 20px}
+  .trait{padding:20px 18px}
+  .inner-conflict{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .ent,[data-reveal]{opacity:1!important;transform:none!important}
+  .flame,.t-glow{opacity:1!important}
+  .rune-strip .rune.lit{opacity:1!important}
+}
+</style>
+</head>
+<body data-panel="main">
+<a class="skip" href="#content">К содержимому</a>
+<audio id="bgMusic" src="Пробуждение.mp3" loop preload="metadata"></audio>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="r-fehu" viewBox="0 0 24 32"><path d="M6 4 V28 M6 10 L18 4 M6 17 L18 11"/></symbol>
+    <symbol id="r-uruz" viewBox="0 0 24 32"><path d="M5 28 V4 L17 12 V28"/></symbol>
+    <symbol id="r-thurisaz" viewBox="0 0 24 32"><path d="M7 4 V28 M7 10 L17 16 L7 22"/></symbol>
+    <symbol id="r-ansuz" viewBox="0 0 24 32"><path d="M7 4 V28 M7 8 L17 14 M7 15 L17 21"/></symbol>
+    <symbol id="r-raidho" viewBox="0 0 24 32"><path d="M7 28 V4 L16 9 L7 15 M9 15 L17 28"/></symbol>
+    <symbol id="r-kenaz" viewBox="0 0 24 32"><path d="M16 4 L7 16 L16 28"/></symbol>
+    <symbol id="r-gebo" viewBox="0 0 24 32"><path d="M5 8 L19 24 M19 8 L5 24"/></symbol>
+    <symbol id="r-hagalaz" viewBox="0 0 24 32"><path d="M6 4 V28 M18 4 V28 M6 12 L18 20"/></symbol>
+    <symbol id="r-algiz" viewBox="0 0 24 32"><path d="M12 28 V6 M12 12 L5 4 M12 12 L19 4"/></symbol>
+    <symbol id="r-sowilo" viewBox="0 0 24 32"><path d="M16 4 L8 12 L16 20 L8 28"/></symbol>
+    <symbol id="r-tiwaz" viewBox="0 0 24 32"><path d="M12 28 V4 M12 4 L5 11 M12 4 L19 11"/></symbol>
+    <symbol id="r-berkano" viewBox="0 0 24 32"><path d="M7 4 V28 M7 4 L16 9 L7 15 M7 15 L16 21 L7 27"/></symbol>
+    <symbol id="r-ehwaz" viewBox="0 0 24 32"><path d="M6 28 V4 M18 28 V4 M6 4 L12 12 L18 4"/></symbol>
+    <symbol id="r-mannaz" viewBox="0 0 24 32"><path d="M6 28 V4 M18 28 V4 M6 4 L18 16 M18 4 L6 16"/></symbol>
+    <symbol id="r-othala" viewBox="0 0 24 32"><path d="M12 4 L19 12 L12 20 L5 12 Z M8 17 L4 28 M16 17 L20 28"/></symbol>
+    <symbol id="r-dagaz" viewBox="0 0 24 32"><path d="M5 6 V26 M19 6 V26 M5 6 L19 26 M19 6 L5 26"/></symbol>
+    <symbol id="chain" viewBox="0 0 20 128">
+      <g fill="none" stroke="#8a92a6" stroke-width="2.4">
+        <ellipse cx="10" cy="10" rx="5.5" ry="8.5"/><rect x="7" y="18" width="6" height="16" rx="3"/>
+        <ellipse cx="10" cy="42" rx="5.5" ry="8.5"/><rect x="7" y="50" width="6" height="16" rx="3"/>
+        <ellipse cx="10" cy="74" rx="5.5" ry="8.5"/><rect x="7" y="82" width="6" height="16" rx="3"/>
+        <ellipse cx="10" cy="106" rx="5.5" ry="8.5"/><rect x="7" y="114" width="6" height="14" rx="3"/>
+      </g>
+    </symbol>
+    <symbol id="i-sigil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10.5" r="6.2" fill="currentColor" stroke="none" opacity=".85"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="18.6" cy="9.8" r="1" fill="currentColor" stroke="none"/><circle cx="17.4" cy="12.6" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-race-sigil" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 3 v18 M3 12 h18"/>
+      <path d="M6 6 l12 12 M18 6 L6 18"/>
+      <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" opacity=".7"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3 C9.5 6.5 7 9 7 13 a5 5 0 0 0 10 0 c0-4-2.5-6.5-5-10 z"/><path d="M12 11 c-1.2 1.5-2 2.4-2 3.6 a2 2 0 0 0 4 0 c0-1.2-.8-2.1-2-3.6 z"/></symbol>
+    <symbol id="i-blade" viewBox="0 0 24 24"><path d="M4 20 L14 10"/><path d="M12 6 l6 6"/><path d="M14.5 3.5 c3 0 6 3 6 6 l-2.5 2.5 -6 -6 z"/><path d="M3 17 l4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12 C5 6.5 8.5 4.5 12 4.5 s7 2 10 7.5 c-3 5.5-6.5 7.5-10 7.5 s-7-2-10-7.5 z"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 4 a6 6 0 0 1 6 6 v4 l2 3 H4 l2-3 v-4 a6 6 0 0 1 6-6 z"/><path d="M12 2.5 v1.5"/><circle cx="12" cy="19.5" r="1.6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18 V5.5 l10 -2.2 V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 16.5 l5 -4.5 4 3.5 3.5 -3 4.5 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7"/><path d="M20 3.5 v4.5 h-4.5"/></symbol>
+    <symbol id="i-needles" viewBox="0 0 24 24"><path d="M5 19 L14 6"/><path d="M9 20 L18 7"/><path d="M3 14 L10 4"/><circle cx="14.6" cy="5" r="1.1"/><circle cx="18.6" cy="6" r="1.1"/><circle cx="10.6" cy="3" r="1.1"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6.5" rx="6" ry="2.8"/><path d="M3 6.5 v5 c0 1.6 2.7 2.8 6 2.8 s6-1.2 6-2.8 v-5"/><path d="M3 11.5 v5 c0 1.6 2.7 2.8 6 2.8 1.2 0 2.3-.15 3.2-.4"/><ellipse cx="16.5" cy="14" rx="4.5" ry="2.2"/><path d="M12 14 v4 c0 1.2 2 2.2 4.5 2.2 s4.5-1 4.5-2.2 v-4"/></symbol>
+    <symbol id="i-portal" viewBox="0 0 24 24"><path d="M8.5 4 a8 10 0 0 0 0 16"/><path d="M15.5 4 a8 10 0 0 1 0 16"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 7 v2 M12 15 v2"/></symbol>
+    <symbol id="i-drain" viewBox="0 0 24 24"><path d="M12 3 c3 4 5 6.2 5 9 a5 5 0 0 1 -10 0 c0-2.8 2-5 5-9 z"/><path d="M12 15 v-5 M9.8 12.2 L12 10 l2.2 2.2"/></symbol>
+    <symbol id="i-silence" viewBox="0 0 24 24"><path d="M4 10 v4 h3 l4 4 V6 l-4 4 z"/><path d="M16 9.5 l5 5 M21 9.5 l-5 5"/></symbol>
+    <symbol id="i-scar" viewBox="0 0 24 24"><path d="M6 3 L11 8 L8 11.5 L14 16.5 L11.5 21"/><path d="M8.5 5.5 l2.5-1.5 M9 9.5 l3-1.6 M11 14 l3-1.6 M12.5 18.5 l3-1.5"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2 v20 M4 6 l16 12 M20 6 L4 18"/><path d="M12 2 l-2 2.5 M12 2 l2 2.5 M12 22 l-2-2.5 M12 22 l2-2.5"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10 v4 M8 7 v10 M12 4 v16 M16 7 v10 M20 10 v4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3 L14 10 L21 12 L14 14 L12 21 L10 14 L3 12 L10 10 Z"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20 c4 0 6-2 6-5 l8.5-9.5 2 2 L11 16 c-3 0-5 2-5 4 z"/><path d="M15 7.5 l2 2"/></symbol>
+    <symbol id="i-rook" viewBox="0 0 24 24"><path d="M6 4 h3 v3 h3 V4 h3 v3 h3 l-1 6 H7 z"/><path d="M8.5 13 v6 h7 v-6"/><path d="M6 21 h12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11 V8 a3 3 0 0 1 6 0 v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 l11 6.5 -11 6.5 z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 10 v4 h3 l4 4 V6 l-4 4 z"/><path d="M15 9 a4.5 4.5 0 0 1 0 6 M17.5 6.5 a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10 v4 h3 l4 4 V6 l-4 4 z"/><path d="M16 9.5 l5 5 M21 9.5 l-5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6 l12 12 M18 6 L6 18"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/><path d="M10.5 8 v5 M8 10.5 h5"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21 V10 a6 6 0 0 1 12 0 v11"/><path d="M4 21 h16"/><circle cx="12" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M12 14.2 v2.3"/></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><path d="M4 10 C4 6 8 4 12 4 s8 2 8 6 v2 c0 4-3 8-8 8 s-8-4-8-8 z"/><path d="M8 11 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0"/><path d="M13.6 11 a1.2 1.2 0 1 0 2.4 0 a1.2 1.2 0 1 0 -2.4 0"/><path d="M10 15 q2 1.5 4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5 A8 8 0 1 1 9.5 4 a7 7 0 0 0 10.5 10.5 z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20 C6 15 3 11.5 3 8 a4.5 4.5 0 0 1 9-1 a4.5 4.5 0 0 1 9 1 c0 3.5-3 7-9 12 z"/></symbol>
+    <symbol id="i-regen" viewBox="0 0 24 24"><path d="M12 20 C7 16 4 12.5 4 9 a4 4 0 0 1 8-.5 a4 4 0 0 1 8 .5 c0 3.5-3 7-8 11 z"/><path d="M9 11 l2 2 l4-4" stroke-width="2"/></symbol>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path d="M6 10 a6 6 0 0 1 12 0 v5 l-2 2 v3 h-2 v-2 h-4 v2 h-2 v-3 l-2-2 z"/><circle cx="9.5" cy="11" r="1.4" fill="currentColor" stroke="none"/><circle cx="14.5" cy="11" r="1.4" fill="currentColor" stroke="none"/><path d="M10.5 16 h3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3 v2 M12 19 v2 M3 12 h2 M19 12 h2 M5.6 5.6 l1.4 1.4 M17 17 l1.4 1.4 M5.6 18.4 l1.4-1.4 M17 7 l1.4-1.4"/></symbol>
+    <symbol id="i-meteor" viewBox="0 0 24 24"><path d="M14 4 l6 6 -4 2 -2 4 -6 -6 2-4 z"/><path d="M10 14 l-5 5 M8 16 l-4 4 M12 12 l-6 6" stroke-width="1.4"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2 v3 M12 19 v3 M2 12 h3 M19 12 h3 M4.9 4.9 l2.1 2.1 M17 17 l2.1 2.1 M4.9 19.1 l2.1-2.1 M17 7 l2.1-2.1" stroke-width="2"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3 h12 M6 21 h12"/><path d="M7 3 v4 c0 2 2 3 5 5 c3-2 5-3 5-5 v-4"/><path d="M7 21 v-4 c0-2 2-3 5-5 c3 2 5 3 5 5 v4"/></symbol>
+    <symbol id="i-soul" viewBox="0 0 24 24"><path d="M12 3 c-3 3-5 6-5 10 a5 5 0 0 0 10 0 c0-4-2-7-5-10 z"/><circle cx="12" cy="13" r="2" fill="currentColor" stroke="none" opacity=".6"/><path d="M12 18 v3"/></symbol>
+    <symbol id="i-shadow" viewBox="0 0 24 24"><path d="M12 3 L4 12 l8 9 l8-9 z"/><path d="M12 3 v18 M4 12 h16"/><path d="M8 8 l8 8 M16 8 l-8 8" opacity=".4"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8 l4 4 l5-7 l5 7 l4-4 v10 H3 z"/><path d="M3 18 h18"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 24 24"><path d="M4 21 V10 h3 V6 h2 v4 h6 V6 h2 v4 h3 v11 z"/><path d="M10 21 v-5 h4 v5"/></symbol>
+    <symbol id="i-cloak" viewBox="0 0 24 24"><path d="M8 4 h8 l3 6 v11 H5 V10 z"/><path d="M8 4 c0-1 1-2 4-2 s4 1 4 2"/><path d="M5 14 h14"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 21 V6"/><path d="M12 6 c-2 1-4 3-4 5 M12 6 c2 1 4 3 4 5"/><path d="M12 10 c-2 1-4 3-4 5 M12 10 c2 1 4 3 4 5"/><path d="M12 14 c-2 1-4 3-4 5 M12 14 c2 1 4 3 4 5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 9 h12 l-1 11 H7 z"/><path d="M9 9 V6 a3 3 0 0 1 6 0 v3"/></symbol>
+    <symbol id="i-ear" viewBox="0 0 24 24"><path d="M17 7 c0-3-2-5-5-5 s-5 2-5 5 c0 4 3 6 5 9 c1 1.5 1 3 0 4"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4 c-3 0-5 2-5 5 c-2 0-3 2-3 4 c0 2 1 4 3 4 c0 2 2 3 5 3 s5-1 5-3 c2 0 3-2 3-4 c0-2-1-4-3-4 c0-3-2-5-5-5 z"/><path d="M12 4 v16"/></symbol>
+    <symbol id="i-void" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none" opacity=".3"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20 c0-3 3-5 6-5 s6 2 6 5"/><path d="M14 20 c0-2 2-4 4-4 s4 2 4 4"/></symbol>
+  </defs>
+</svg>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula neb-a" aria-hidden="true"></div>
+<div class="nebula neb-b" aria-hidden="true"></div>
+<div class="moon" id="moon" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <svg class="ic sig" aria-hidden="true"><use href="#i-sigil"/></svg>
+      <div>
+        <h1>Катакура Казуноха</h1>
+        <small>Бедствие Кедзу</small>
+      </div>
+    </div>
+    <div class="player" id="player">
+      <button class="p-play pulse" id="playBtn" aria-label="Воспроизвести музыку" title="Ваш трек — вставьте src у тега audio">
+        <svg class="ic" id="icPlay"><use href="#i-play"/></svg>
+        <svg class="ic" id="icPause" hidden><use href="#i-pause"/></svg>
+      </button>
+      <div class="p-meta">
+        <div class="p-title"><svg class="ic"><use href="#i-note"/></svg>Пробуждение</div>
+        <div class="p-sub"><span id="pState">добавьте трек</span><span><b id="tCur">0:00</b> / <span id="tTot">—:—</span></span></div>
+      </div>
+      <div class="p-eq" id="pEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <input type="range" id="vol" min="0" max="100" value="80" aria-label="Громкость музыки">
+      <button class="p-mute" id="muteBtn" aria-pressed="false" aria-label="Выключить весь звук" title="Выключить весь звук">
+        <svg class="ic" id="icVol"><use href="#i-vol"/></svg>
+        <svg class="ic" id="icMute" hidden><use href="#i-mute"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="tabbar" aria-label="Разделы анкеты">
+  <div class="tabbar-in" role="tablist" id="tablist">
+    <button class="tab" role="tab" data-tab="main" aria-selected="true" aria-controls="panel-main" id="tab-main"><svg class="ic"><use href="#i-sigil"/></svg>Основное</button>
+    <button class="tab" role="tab" data-tab="character" aria-selected="false" aria-controls="panel-character" id="tab-character" tabindex="-1"><svg class="ic"><use href="#i-flame"/></svg>Характер</button>
+    <button class="tab tab-bio" role="tab" data-tab="biography" aria-selected="false" aria-controls="panel-biography" id="tab-biography" tabindex="-1" title="Врата Кхарады">
+      <span class="mini-torch tl" aria-hidden="true"><i class="mini-flame"></i></span>
+      <span class="mini-torch tr" aria-hidden="true"><i class="mini-flame"></i></span>
+      <span class="slab-runes" aria-hidden="true"><svg class="rune"><use href="#r-uruz"/></svg><svg class="rune"><use href="#r-thurisaz"/></svg><svg class="rune"><use href="#r-othala"/></svg></span>
+      <span class="slab-label">Биография</span>
+      <span class="slab-sub">врата кхарада</span>
+    </button>
+    <button class="tab tab-race" role="tab" data-tab="race" aria-selected="false" aria-controls="panel-race" id="tab-race" tabindex="-1" title="Пандемониумы — полудемоническая раса">
+      <svg class="ic tab-sigil"><use href="#i-race-sigil"/></svg>Раса
+    </button>
+    <button class="tab" role="tab" data-tab="power" aria-selected="false" aria-controls="panel-power" id="tab-power" tabindex="-1"><svg class="ic"><use href="#i-blade"/></svg>Сила</button>
+    <button class="tab" role="tab" data-tab="appearance" aria-selected="false" aria-controls="panel-appearance" id="tab-appearance" tabindex="-1"><svg class="ic"><use href="#i-eye"/></svg>Внешность</button>
+  </div>
+</nav>
+<main id="content">
+  <div class="wrap">
+    <section class="panel active" id="panel-main" data-panel-id="main" role="tabpanel" aria-labelledby="tab-main">
+      <div class="p-head">
+        <span class="eyebrow"><svg class="ic"><use href="#i-sigil"/></svg>досье</span>
+        <h2>Катакура Казуноха</h2>
+        <div class="sub">✦ Бедствие ✦</div>
+        <div class="clan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="grid2">
+        <article class="card" data-reveal style="--d:.05s">
+          <h3><svg class="ic"><use href="#i-sigil"/></svg>Личные данные</h3>
+          <dl class="rows">
+            <div class="row"><dt>Имя</dt><dd>Катакура Казуноха</dd></div>
+            <div class="row"><dt>Прозвище</dt><dd>Бедствие Кедзу</dd></div>
+            <div class="row"><dt>Пол</dt><dd>Мужской</dd></div>
+            <div class="row"><dt>Ориентация</dt><dd>Гетеросексуал</dd></div>
+            <div class="row"><dt>Возраст</dt><dd>На вид, не больше 25.<small>По факту, больше 1000.</small></dd></div>
+            <div class="row"><dt>Рост / Вес</dt><dd>189 см / 82 кг</dd></div>
+          </dl>
+        </article>
+        <article class="card" data-reveal style="--d:.12s">
+          <h3><svg class="ic"><use href="#i-door"/></svg>Социальные данные</h3>
+          <dl class="rows">
+            <div class="row"><dt>Раса</dt><dd>Пандемониум</dd></div>
+            <div class="row"><dt>Класс</dt><dd>Воин - жнец</dd></div>
+            <div class="row"><dt>Хобби</dt><dd><span class="chips"><span class="chip"><svg class="ic"><use href="#i-star"/></svg>Наблюдение за звездами</span><span class="chip"><svg class="ic"><use href="#i-brush"/></svg>каллиграфия</span><span class="chip"><svg class="ic"><use href="#i-rook"/></svg>шахматы</span></span></dd></div>
+          </dl>
+        </article>
+      </div>
+      <blockquote class="quote" data-reveal style="--d:.2s">
+        Когда луна закрывает солнце — рождаются тени.
+        <svg class="rune q-rune" aria-hidden="true"><use href="#r-algiz"/></svg>
+      </blockquote>
+    </section>
+    <section class="panel" id="panel-character" data-panel-id="character" role="tabpanel" aria-labelledby="tab-character" hidden>
+      <div class="p-head">
+        <span class="eyebrow"><svg class="ic"><use href="#i-flame"/></svg>психологический портрет</span>
+        <h2>Характер</h2>
+        <div class="sub">✦ Архитектура холода ✦</div>
+        <div class="clan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <article class="char-prologue" data-reveal style="--d:.05s">
+        <svg class="char-sigil" aria-hidden="true"><use href="#i-sigil"/></svg>
+        <div class="char-eyebrow"><svg class="rune"><use href="#r-mannaz"/></svg><span>архитектура холода</span><svg class="rune"><use href="#r-mannaz"/></svg></div>
+        <h3>Разум, работающий как <em>отлаженный механизм</em></h3>
+        <p class="char-lead">Казуноха — <strong>абсолютный прагматик</strong>. Его холодность — это не отсутствие эмоций, а их <span class="hl">жесточайший контроль</span>. Он подавил в себе способность чувствовать боль, страх и жалость, потому что в его мире эти эмоции были смертельно опасны.</p>
+        <p class="char-lead" style="margin-top:10px">Он воспринимает мир не через призму «хорошо/плохо», а через категории <span class="hl">«эффективно / неэффективно»</span>, <span class="hl">«красиво / уродливо»</span>, <span class="hl">«логично / абсурдно»</span>. Люди для него — это уравнения, которые нужно решить, или картины, которые нужно оценить.</p>
+      </article>
+      <div class="trait-grid">
+        <article class="card trait t-vio" data-reveal style="--d:.1s">
+          <span class="t-num">I</span>
+          <h4><span class="t-ic"><svg class="ic"><use href="#i-eye"/></svg></span>Отсутствие эмпатии и Кодекс Хищника</h4>
+          <p>Казуноха <span class="t-hl">не понимает человеческую эмпатию</span>. Когда кто-то плачет или умоляет о пощаде, он не чувствует сочувствия — он фиксирует физиологическую реакцию: учащённое сердцебиение, спазм голосовых связок, выделение кортизола.</p>
+          <p class="t-em">Почему он не трогает беззащитных?</p>
+          <ul>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span>Это <strong>эстетика и гордость хищника</strong>. Убить беззащитного — это как разрезать холст ножницами вместо того, чтобы писать на нём картину.</span></li>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span>Он презирает обидчиков слабых не из жалости, а из <strong>брезгливости</strong>. Насильник или мародёр — это падальщик, паразит, не имеющий права на существование.</span></li>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span>Ребёнка или безоружного старика на пути клинка он просто <strong>обойдёт</strong>, как лужу на дороге. Они для него не существуют как цели.</span></li>
+          </ul>
+        </article>
+        <article class="card trait t-cyn" data-reveal style="--d:.16s">
+          <span class="t-num">II</span>
+          <h4><span class="t-ic"><svg class="ic"><use href="#i-silence"/></svg></span>Молчание как оружие и Теневое наблюдение</h4>
+          <p>Казуноха — <span class="t-hl">мастер пассивного доминирования</span>. Он предпочитает находиться в тени не только в прямом, но и в переносном смысле.</p>
+          <ul>
+            <li><svg class="rune"><use href="#r-ansuz"/></svg><span><strong>Взгляд.</strong> Он смотрит не на лицо, а скользит по рукам, позе, микровыражениям. Замечает, как дрогнул палец на рукояти, как расширился зрачок от страха.</span></li>
+            <li><svg class="rune"><use href="#r-ansuz"/></svg><span><strong>Паузы.</strong> Никогда не отвечает сразу. Его молчание тяжёлое, вязкое. Заставляет собеседника нервничать, говорить лишнее, выдавать страхи. Часто в эти паузы он медленно раскуривает трубку.</span></li>
+            <li><svg class="rune"><use href="#r-ansuz"/></svg><span><strong>Присутствие.</strong> Умеет появляться так, что его никто не замечает. Может часами сидеть на крыше или в ветвях дерева, абсолютно неподвижно, сливаясь с тенями.</span></li>
+          </ul>
+        </article>
+        <article class="card trait t-amb" data-reveal style="--d:.22s">
+          <span class="t-num">III</span>
+          <h4><span class="t-ic"><svg class="ic"><use href="#i-voice"/></svg></span>Речевая аскетичность</h4>
+          <p>В его лексиконе нет слов-паразитов, междометий или пустых угроз. Он не кричит, не читает злодейских монологов и не пытается запугать голосом.</p>
+          <ul>
+            <li><svg class="rune"><use href="#r-raidho"/></svg><span><strong>Точность.</strong> Каждое слово взвешено. Если он говорит «умри» — это не эмоция, а <em>констатация факта</em>, приговор, уже приведённый в исполнение в его голове.</span></li>
+            <li><svg class="rune"><use href="#r-raidho"/></svg><span><strong>Тон.</strong> Голос всегда ровный, бархатистый, с лёгкой хрипотцой. Может звучать почти ласково — и это делает его слова ещё более жуткими.</span></li>
+            <li><svg class="rune"><use href="#r-raidho"/></svg><span><strong>Сарказм.</strong> Юмор сух, ироничен, часто проходит мимо ушей собеседника. Может сделать мрачное замечание о погоде или позе убитого врага в самый разгар битвы.</span></li>
+          </ul>
+        </article>
+        <article class="card trait t-red" data-reveal style="--d:.28s">
+          <span class="t-num">IV</span>
+          <h4><span class="t-ic"><svg class="ic"><use href="#i-blade"/></svg></span>Извращённая эстетика — Искусство Смерти</h4>
+          <p>Самая яркая и пугающая черта. Казуноха — <span class="t-hl">перфекционист</span>, для которого бой — это танец, а смерть — финальный аккорд.</p>
+          <ul>
+            <li><svg class="rune"><use href="#r-sowilo"/></svg><span><strong>Момент смерти.</strong> Может замереть после смертельного удара, чтобы насладиться тем, как гаснет свет в глазах противника, как кровь бьёт фонтаном под определённым углом.</span></li>
+            <li><svg class="rune"><use href="#r-sowilo"/></svg><span><strong>Идеальный удар.</strong> Презирает грубую силу. Важна траектория, чистота разреза, отсутствие лишних движений. Если можно убить одним движением кисти — не станет рубить десять раз.</span></li>
+            <li><svg class="rune"><use href="#r-sowilo"/></svg><span><strong>Окружение.</strong> Обожает контрасты: падающий снег, окрашенный алой кровью; лунный свет в лезвии; тишина, нарушаемая звоном стали. Может намеренно заманить врага в красивое место — в цветущий сад или на обрыв над морем.</span></li>
+            <li><svg class="rune"><use href="#r-sowilo"/></svg><span><strong>Реакция на уродство.</strong> Если бой в грязи или противник дёргается некрасиво — чувствует раздражение и заканчивает бой максимально быстро и жестоко, чтобы «прекратить это безобразие».</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="patterns" data-reveal style="--d:.34s">
+        <div class="patterns-head">
+          <span class="ph-line"></span>
+          <h3><svg class="rune"><use href="#r-gebo"/></svg>поведенческие паттерны и мелочи</h3>
+          <span class="ph-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+        </div>
+        <div class="pat-grid">
+          <article class="pat"><span class="p-ic"><svg class="ic"><use href="#i-sigil"/></svg></span><h4>Отношение к лису</h4><p>Единственный момент, когда маска холодности трескается. Мимика смягчается, появляется едва заметная улыбка. Лис — якорь, удерживающий его человечность.</p></article>
+          <article class="pat"><span class="p-ic"><svg class="ic"><use href="#i-mask"/></svg></span><h4>Ритуалы</h4><p>Перед боем или важным разговором всегда поправляет маску или перчатки. Курение трубки — способ медитации и сброса напряжения.</p></article>
+          <article class="pat"><span class="p-ic"><svg class="ic"><use href="#i-scar"/></svg></span><h4>Реакция на боль</h4><p>Практически игнорирует собственную боль. Холодно оценивает ущерб боеспособности и продолжает бой. Жалеть себя не умеет.</p></article>
+          <article class="pat"><span class="p-ic"><svg class="ic"><use href="#i-moon"/></svg></span><h4>Сон и кошмары</h4><p>Спит мало и чутко, часто дремлет сидя. Кошмары о резне клана глушит, поглощая чужие души — чужие воспоминания заглушают его собственные.</p></article>
+        </div>
+      </div>
+      <article class="inner-conflict" data-reveal style="--d:.4s">
+        <div class="ic-head">
+          <span class="ic-mark"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <div><h3>Внутренний конфликт</h3><small>скрытая глубина под фасадом холодного эстета</small></div>
+        </div>
+        <p>За фасадом холодного эстета скрывается человек, который <strong>устал</strong>. Его перфекционизм и эстетизация насилия — это <em>защитный механизм</em>. Если он будет воспринимать убийство как «искусство», ему не придётся думать о том, что он просто уничтожает жизни. Если он будет считать себя «хищником», ему не придётся чувствовать вину за выживание.</p>
+      </article>
+      <blockquote class="quote" data-reveal style="--d:.46s">
+        Он не злодей. Он — следствие. То, что случается, когда мир слишком долго закрывает глаза.
+        <svg class="rune q-rune" aria-hidden="true"><use href="#r-dagaz"/></svg>
+      </blockquote>
+    </section>
+    <section class="panel" id="panel-biography" data-panel-id="biography" role="tabpanel" aria-labelledby="tab-biography" hidden>
+      <div class="dungeon" id="dungeon">
+        <div class="lintel stone-surface ent" style="--e:.05s">
+          <div class="keystone" aria-hidden="true"><svg class="ic"><use href="#i-sigil"/></svg></div>
+          <div class="l-eyebrow" aria-hidden="true"><svg class="rune"><use href="#r-hagalaz"/></svg><span>Кхарада · врата запечатаны</span><svg class="rune"><use href="#r-hagalaz"/></svg></div>
+          <h2>Биография</h2>
+          <div class="l-sub">✦ Путь, усыпанный пеплом ✦</div>
+        </div>
+        <svg class="lintel-chain lc-l ent" style="--e:.5s" aria-hidden="true"><use href="#chain"/></svg>
+        <svg class="lintel-chain lc-r ent" style="--e:.6s" aria-hidden="true"><use href="#chain"/></svg>
+        <div class="pillar p-left ent" id="pL" style="--e:.12s" aria-hidden="true">
+          <svg class="p-crack" viewBox="0 0 68 800" preserveAspectRatio="none"><path d="M30 40 L38 90 L28 150 L42 210 L34 260" fill="none" stroke="#12141b" stroke-width="1.6"/><path d="M31 40 L39 90 L29 150" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><path d="M44 520 L34 570 L46 640 L38 700" fill="none" stroke="#12141b" stroke-width="1.4"/></svg>
+          <div class="rune-strip">
+            <svg class="rune lit" style="--i:0"><use href="#r-fehu"/></svg><svg class="rune" style="--i:1"><use href="#r-uruz"/></svg><svg class="rune lit" style="--i:2"><use href="#r-thurisaz"/></svg><svg class="rune" style="--i:3"><use href="#r-ansuz"/></svg><svg class="rune lit" style="--i:4"><use href="#r-raidho"/></svg><svg class="rune" style="--i:5"><use href="#r-kenaz"/></svg><svg class="rune lit" style="--i:6"><use href="#r-algiz"/></svg><svg class="rune" style="--i:7"><use href="#r-othala"/></svg>
+          </div>
+          <div class="d-torch" id="torchL" style="--e:.55s"><i class="t-glow"></i><i class="spark"></i><i class="spark s2"></i><i class="flame"></i><i class="stick"></i><i class="bracket"></i></div>
+          <div class="p-moss"></div>
+        </div>
+        <div class="d-hall">
+          <div class="pool pool-l" aria-hidden="true"></div>
+          <div class="pool pool-r" aria-hidden="true"></div>
+          <div class="fog f1" aria-hidden="true"></div>
+          <div class="fog f2" aria-hidden="true"></div>
+          <div class="d-content">
+            <div class="door-zone ent" style="--e:.4s">
+              <article class="door stone-surface" id="door">
+                <button class="seal" id="sealBtn" aria-label="Печать Кхарады">
+                  <svg viewBox="0 0 140 140" aria-hidden="true">
+                    <circle cx="70" cy="70" r="63" fill="rgba(12,13,20,.72)" stroke="#565d70" stroke-width="2.5"/>
+                    <circle cx="70" cy="70" r="55" fill="none" stroke="#3a3f4d" stroke-width="1.5"/>
+                    <g class="seal-runes" color="#ffb454">
+                      <g transform="rotate(0 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-fehu"/></svg></g>
+                      <g transform="rotate(30 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-uruz"/></svg></g>
+                      <g transform="rotate(60 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-thurisaz"/></svg></g>
+                      <g transform="rotate(90 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-ansuz"/></svg></g>
+                      <g transform="rotate(120 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-raidho"/></svg></g>
+                      <g transform="rotate(150 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-kenaz"/></svg></g>
+                      <g transform="rotate(180 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-gebo"/></svg></g>
+                      <g transform="rotate(210 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-hagalaz"/></svg></g>
+                      <g transform="rotate(240 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-algiz"/></svg></g>
+                      <g transform="rotate(270 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-sowilo"/></svg></g>
+                      <g transform="rotate(300 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-tiwaz"/></svg></g>
+                      <g transform="rotate(330 70 70)"><svg x="62" y="2" width="16" height="20" class="rune" viewBox="0 0 24 32"><use href="#r-othala"/></svg></g>
+                    </g>
+                    <circle cx="70" cy="70" r="38" fill="#14161d" stroke="#565d70" stroke-width="2"/>
+                    <svg x="49" y="47" width="42" height="42" viewBox="0 0 24 24" class="ic" color="#ffb454"><use href="#i-sigil"/></svg>
+                    <circle cx="62" cy="96" r="2" fill="#c22436"/><circle cx="70" cy="99" r="2" fill="#c22436"/><circle cx="78" cy="96" r="2" fill="#c22436"/>
+                  </svg>
+                  <span class="s-cap">печать кхарада</span>
+                </button>
+                <svg class="door-chains" id="doorChains" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><use href="#chain" transform="translate(28,-24) rotate(40 10 64) scale(1.75)"/><use href="#chain" transform="translate(168,-16) rotate(-40 10 64) scale(1.75)"/></svg>
+                <h3>Происхождение</h3>
+                <p class="carved">Происхождение откроется по мере продвижения сюжета.</p>
+                <div class="seal-status"><svg class="ic"><use href="#i-lock"/></svg>Запечатан в Кхараде<i aria-hidden="true"></i></div>
+                <div class="attempts" id="attempts" hidden>попыток вскрыть: <b id="attemptsN">0</b></div>
+                <span class="wax" aria-hidden="true"><svg class="rune"><use href="#r-othala"/></svg></span>
+              </article>
+            </div>
+            <div class="niche-zone ent" style="--e:.6s">
+              <article class="niche stone-surface" id="niche">
+                <h3 class="niche-head">Интересные факты</h3>
+                <div class="niche-in">
+                  <div class="niche-dash" aria-label="Записей пока нет">—</div>
+                  <p class="niche-note">Летопись молчит. Новые записи проступят на камне с ходом сюжета.</p>
+                  <button class="candle" id="candleBtn" aria-pressed="false" aria-label="Зажечь свечу в нише" title="Зажечь свечу"><i class="t-glow" aria-hidden="true"></i><i class="flame" aria-hidden="true"></i><i class="wick" aria-hidden="true"></i><i class="wax-b" aria-hidden="true"></i></button>
+                </div>
+              </article>
+            </div>
+            <blockquote class="wall-quote ent" style="--e:.8s">
+              <span class="wq-runes left" aria-hidden="true"><svg class="rune"><use href="#r-tiwaz"/></svg><svg class="rune"><use href="#r-sowilo"/></svg></span>
+              <p>Я не злодей. Я — следствие. Я — то, что случается, когда мир слишком долго закрывает глаза.</p>
+              <span class="wq-runes right" aria-hidden="true"><svg class="rune"><use href="#r-sowilo"/></svg><svg class="rune"><use href="#r-tiwaz"/></svg></span>
+            </blockquote>
+          </div>
+        </div>
+        <div class="pillar p-right ent" id="pR" style="--e:.18s" aria-hidden="true">
+          <svg class="p-crack" viewBox="0 0 68 800" preserveAspectRatio="none"><path d="M40 120 L30 180 L44 240 L36 300 L46 340" fill="none" stroke="#12141b" stroke-width="1.6"/><path d="M41 120 L31 180 L45 240" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/><path d="M28 600 L38 660 L30 730" fill="none" stroke="#12141b" stroke-width="1.4"/></svg>
+          <div class="rune-strip">
+            <svg class="rune" style="--i:0"><use href="#r-berkano"/></svg><svg class="rune lit" style="--i:1"><use href="#r-ehwaz"/></svg><svg class="rune" style="--i:2"><use href="#r-mannaz"/></svg><svg class="rune lit" style="--i:3"><use href="#r-dagaz"/></svg><svg class="rune" style="--i:4"><use href="#r-gebo"/></svg><svg class="rune lit" style="--i:5"><use href="#r-hagalaz"/></svg><svg class="rune" style="--i:6"><use href="#r-sowilo"/></svg><svg class="rune lit" style="--i:7"><use href="#r-tiwaz"/></svg>
+          </div>
+          <div class="d-torch" id="torchR" style="--e:.7s"><i class="t-glow"></i><i class="spark"></i><i class="spark s2"></i><i class="flame"></i><i class="stick"></i><i class="bracket"></i></div>
+          <div class="p-moss"></div>
+        </div>
+        <div class="d-floor ent" id="dFloor" style="--e:.3s" aria-hidden="true"></div>
+        <canvas id="embers" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- ================= НОВАЯ ВКЛАДКА: РАСА ================= -->
+    <section class="panel" id="panel-race" data-panel-id="race" role="tabpanel" aria-labelledby="tab-race" hidden>
+      <div class="p-head">
+        <span class="eyebrow"><svg class="ic"><use href="#i-race-sigil"/></svg>хроники бездны</span>
+        <h2>Подробности расы</h2>
+        <div class="sub">✦ Пандемониумы — рождённые на стыке миров ✦</div>
+        <div class="clan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <article class="race-prologue" data-reveal style="--d:.05s">
+        <svg class="race-sigil" aria-hidden="true"><use href="#i-race-sigil"/></svg>
+        <div class="rp-eyebrow"><svg class="rune"><use href="#r-othala"/></svg><span>пандемониумы</span><svg class="rune"><use href="#r-othala"/></svg></div>
+        <h3>Полудемоническая раса, рождённая <em>на стыке материального мира и Бездны</em></h3>
+        <p class="rp-lead">Пандемониумы — дети <strong>двух стихий</strong>, в чьих жилах течёт и кровь смертных, и эхо Бездны. Отличаются <span class="hl">неестественной пигментацией</span>: чаще всего — контрастные чёрно-белые волосы, разноцветные или светящиеся глаза. Кожа бледная, почти <span class="hl">фарфоровая</span>, с лёгким серебристым отливом при лунном свете — будто сама луна отметила их своим прикосновением.</p>
+      </article>
+      <div class="race-section-head" data-reveal style="--d:.1s">
+        <span class="rsh-line"></span>
+        <h3><svg class="rune"><use href="#r-thurisaz"/></svg>уязвимости расы</h3>
+        <span class="rsh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+      </div>
+      <div class="race-weak-grid">
+        <article class="race-weak" data-reveal style="--d:.14s">
+          <span class="rw-num">I</span>
+          <span class="rw-ic"><svg class="ic"><use href="#i-meteor"/></svg></span>
+          <h4>Небесная сталь</h4>
+          <p>Редкий металл, выкованный из <strong>метеоритного железа с примесью священной руды</strong>. Раны, нанесённые небесной сталью, <em>не заживают естественным путём</em> и полностью блокируют регенерацию пандемониума — даже самую феноменальную. Для многих представителей расы одно упоминание этого металла вызывает непроизвольную дрожь.</p>
+        </article>
+        <article class="race-weak" data-reveal style="--d:.18s">
+          <span class="rw-num">II</span>
+          <span class="rw-ic"><svg class="ic"><use href="#i-light"/></svg></span>
+          <h4>Чистый свет</h4>
+          <p>Концентрированный свет — <strong>особенно освящённый жрецами</strong> — вызывает у пандемониумов физические ожоги и подавляет их магические способности. Там, где человек чувствует лишь яркое солнце, пандемониум ощущает <em>жжение плоти и глушение внутреннего голоса магии</em>. Поэтому раса инстинктивно тяготеет к сумеркам, лунному свету и тенистым чертогам.</p>
+        </article>
+      </div>
+      <div class="mortality" data-reveal style="--d:.22s">
+        <span class="m-ic"><svg class="ic"><use href="#i-hourglass"/></svg></span>
+        <div class="m-text">
+          <div class="m-label"><i aria-hidden="true"></i>бессмертие</div>
+          <div class="m-title">Нет. Пандемониумы смертны.</div>
+          <div class="m-desc">Хотя и живут значительно дольше людей — от 80 до 300 лет в зависимости от рациона душ и образа жизни.</div>
+        </div>
+      </div>
+      <div class="race-section-head" data-reveal style="--d:.26s">
+        <span class="rsh-line"></span>
+        <h3><svg class="rune"><use href="#r-ansuz"/></svg>школы магии — максимум две</h3>
+        <span class="rsh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+      </div>
+      <div class="magic-grid">
+        <article class="magic m-soul" data-reveal style="--d:.3s">
+          <span class="m-badge"><i aria-hidden="true"></i>школа I</span>
+          <span class="m-ic"><svg class="ic"><use href="#i-soul"/></svg></span>
+          <h4>Магия душ — некромантия жнеца</h4>
+          <p class="m-desc">Позволяет <strong>поглощать, хранить и использовать души умерших</strong>. Каждая душа — это источник силы, воспоминаний и навыков, которые жнец может обратить в оружие, щит или чистую энергию.</p>
+          <div class="m-balance">
+            <div class="m-balance-label"><svg class="rune"><use href="#r-hagalaz"/></svg>уравновешивающий фактор</div>
+            <p>Каждая поглощённая душа оставляет <em>«эхо» в разуме владельца</em>, постепенно размывая его личность. Слишком много душ — и жнец перестаёт понимать, где заканчивается он сам и начинаются они.</p>
+          </div>
+        </article>
+        <article class="magic m-shadow" data-reveal style="--d:.34s">
+          <span class="m-badge"><i aria-hidden="true"></i>школа II</span>
+          <span class="m-ic"><svg class="ic"><use href="#i-shadow"/></svg></span>
+          <h4>Магия теней</h4>
+          <p class="m-desc">Управление тенями как <strong>физической субстанцией</strong>: создание клинков, щитов, ловушек, теневых копий и даже целых теневых путей, по которым можно перемещаться между точками, связанными тьмой.</p>
+          <div class="m-balance">
+            <div class="m-balance-label"><svg class="rune"><use href="#r-hagalaz"/></svg>уравновешивающий фактор</div>
+            <p>Требует <em>постоянного притока жизненной энергии</em>. При истощении пользователь временно <em>теряет зрение</em> — тьма, которую он контролировал, на мгновение слепит его самого.</p>
+          </div>
+        </article>
+      </div>
+      <div class="race-section-head" data-reveal style="--d:.38s">
+        <span class="rsh-line"></span>
+        <h3><svg class="rune"><use href="#r-raidho"/></svg>общество и власть</h3>
+        <span class="rsh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+      </div>
+      <div class="gov-grid">
+        <article class="gov" data-reveal style="--d:.42s">
+          <span class="g-ic"><svg class="ic"><use href="#i-crown"/></svg></span>
+          <h4>Форма правления</h4>
+          <p><strong>Совет Старших Душ</strong> — пять сильнейших пандемониумов, каждый из которых контролирует одну из территорий Кхарада. Власть не передаётся по наследству — она <em>завоёвывается</em> или отнимается силой.</p>
+        </article>
+        <article class="gov" data-reveal style="--d:.46s">
+          <span class="g-ic"><svg class="ic"><use href="#i-people"/></svg></span>
+          <h4>Социальная структура</h4>
+          <p><strong>Кастовая иерархическая меритократия</strong> — власть принадлежит сильнейшим, но внутри общества существует жёсткое деление на касты: жнецы, воители, торговцы, ремесленники, изгои. Переход между кастами возможен, но требует <em>демонстрации превосходства</em>.</p>
+        </article>
+      </div>
+      <div class="race-section-head" data-reveal style="--d:.5s">
+        <span class="rsh-line"></span>
+        <h3><svg class="rune"><use href="#r-gebo"/></svg>быт и уклад</h3>
+        <span class="rsh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+      </div>
+      <div class="life-grid">
+        <article class="life" data-reveal style="--d:.54s"><span class="l-ic"><svg class="ic"><use href="#i-castle"/></svg></span><h4>Где живут</h4><p><strong>Неизведанные земли Кхарада</strong> — суровый край вечных сумерек, каменных пиков и чёрных лесов.</p></article>
+        <article class="life" data-reveal style="--d:.58s"><span class="l-ic"><svg class="ic"><use href="#i-blade"/></svg></span><h4>Чем занимаются</h4><p><strong>Охотой, торговлей магическими артефактами, наёмничеством.</strong> Многие — странствующие воины и охотники за головами.</p></article>
+        <article class="life" data-reveal style="--d:.62s"><span class="l-ic"><svg class="ic"><use href="#i-castle"/></svg></span><h4>Тип жилищ</h4><p><strong>Каменные башни и подземные убежища</strong>, украшенные резными масками и черепами предков.</p></article>
+        <article class="life" data-reveal style="--d:.66s"><span class="l-ic"><svg class="ic"><use href="#i-cloak"/></svg></span><h4>Тип одежды</h4><p><strong>Тёмные многослойные одеяния</strong> с традиционными восточными мотивами, широкие плащи с узорами, красные пояса-обереги.</p></article>
+        <article class="life" data-reveal style="--d:.7s"><span class="l-ic"><svg class="ic"><use href="#i-bag"/></svg></span><h4>Питание</h4><p><strong>Всеядны.</strong> Рацион включает мясо, злаки, овощи, а у жнецов — ещё и ритуальное потребление душ как источник магической подпитки.</p></article>
+        <article class="life" data-reveal style="--d:.74s"><span class="l-ic"><svg class="ic"><use href="#i-wheat"/></svg></span><h4>Хозяйство</h4><p><strong>Натуральное хозяйство.</strong> Выращивают пшеницу, зелень и другие культуры, адаптированные к вечным сумеркам Кхарада.</p></article>
+      </div>
+      <div class="race-section-head" data-reveal style="--d:.78s">
+        <span class="rsh-line"></span>
+        <h3><svg class="rune"><use href="#r-thurisaz"/></svg>недостатки</h3>
+        <span class="rsh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+      </div>
+      <div class="flaws-grid">
+        <article class="flaw fl-phys" data-reveal style="--d:.82s">
+          <span class="fl-badge"><i aria-hidden="true"></i>физические</span>
+          <span class="fl-ic"><svg class="ic"><use href="#i-ear"/></svg></span>
+          <h4>Телесная хрупкость</h4>
+          <ul>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span><strong>Повышенная чувствительность к звукам высокой частоты</strong> — оглушают и дезориентируют пандемониума, лишая его способности сражаться и колдовать.</span></li>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span><strong>Повышенная чувствительность к солнечному свету</strong> — даже рассеянный дневной свет вызывает дискомфорт, а прямой — ожоги и подавление магии.</span></li>
+          </ul>
+        </article>
+        <article class="flaw fl-ment" data-reveal style="--d:.86s">
+          <span class="fl-badge"><i aria-hidden="true"></i>ментальные</span>
+          <span class="fl-ic"><svg class="ic"><use href="#i-brain"/></svg></span>
+          <h4>Трещины в рассудке</h4>
+          <ul>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span><strong>Склонность к паранойе и недоверию</strong> — каждый встречный воспринимается как потенциальная угроза, каждый дар — как скрытая ловушка.</span></li>
+            <li><svg class="rune"><use href="#r-kenaz"/></svg><span><strong>Эмоциональное выгорание от постоянного социального контакта</strong> — длительное общение с другими истощает быстрее, чем любой бой.</span></li>
+          </ul>
+        </article>
+      </div>
+      <article class="fears" data-reveal style="--d:.9s">
+        <div class="fears-head">
+          <span class="fh-mark"><svg class="ic"><use href="#i-void"/></svg></span>
+          <div><h3>Чего боятся пандемониумы</h3><small>глубинные ужасы, о которых не принято говорить вслух</small></div>
+        </div>
+        <div class="fears-list">
+          <div class="fear-item">
+            <svg class="rune"><use href="#r-hagalaz"/></svg>
+            <p><strong>Полного растворения собственной личности.</strong> Особенно для жнецов, поглощающих души: граница между «я» и «они» с каждым годом становится всё тоньше, и в какой-то момент можно проснуться чужим воспоминанием в собственном теле.</p>
+          </div>
+          <div class="fear-item">
+            <svg class="rune"><use href="#r-hagalaz"/></svg>
+            <p><strong>Абсолютного одиночества.</strong> Парадоксально для расы, которая не доверяет никому: пандемониумы боятся остаться совсем одни, без единой души рядом — даже если эта душа будет им врагом.</p>
+          </div>
+        </div>
+      </article>
+      <div class="lifespan" data-reveal style="--d:.94s">
+        <span class="ls-ic"><svg class="ic"><use href="#i-hourglass"/></svg></span>
+        <div class="ls-body">
+          <div class="ls-label">продолжительность жизни</div>
+          <div class="ls-nums">
+            <div class="ls-item"><div class="ls-num"><em>200–300</em> лет</div><div class="ls-cap">при регулярном питании душами</div></div>
+            <div class="ls-item"><div class="ls-num"><em>80–100</em> лет</div><div class="ls-cap">без него — обычный смертный срок</div></div>
+          </div>
+        </div>
+      </div>
+      <blockquote class="race-quote" data-reveal style="--d:.98s">
+        Мы не люди и не демоны. Мы — трещина между мирами, в которую просочилась чужая тьма. И эта тьма — наша мать, наша сила и наш приговор.
+        <svg class="rune q-rune" aria-hidden="true"><use href="#r-othala"/></svg>
+      </blockquote>
+    </section>
+
+    <section class="panel" id="panel-power" data-panel-id="power" role="tabpanel" aria-labelledby="tab-power" hidden>
+      <div class="p-head">
+        <span class="eyebrow"><svg class="ic"><use href="#i-blade"/></svg>арсенал</span>
+        <h2>Сила</h2>
+        <div class="sub">✦ Клинок и разум ✦</div>
+        <div class="clan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="grid2">
+        <article class="card" data-reveal style="--d:.05s">
+          <h3><svg class="ic"><use href="#i-blade"/></svg>Физические характеристики</h3>
+          <div class="stats">
+            <div class="stat t-high" data-value="7" style="--d:.0s"><div class="s-head"><span>Сила</span><span class="s-val"><b class="s-num">7</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-mid" data-value="5" style="--d:.06s"><div class="s-head"><span>Скорость</span><span class="s-val"><b class="s-num">5</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-max" data-value="10" style="--d:.12s"><div class="s-head"><span>Ловкость<em class="s-max">предел</em></span><span class="s-val"><b class="s-num">10</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-mid" data-value="6" style="--d:.18s"><div class="s-head"><span>Выносливость</span><span class="s-val"><b class="s-num">6</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-high" data-value="8" style="--d:.24s"><div class="s-head"><span>Здоровье</span><span class="s-val"><b class="s-num">8</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-max" data-value="9" style="--d:.3s"><div class="s-head"><span>Реакция</span><span class="s-val"><b class="s-num">9</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+          </div>
+        </article>
+        <article class="card" data-reveal style="--d:.12s">
+          <h3><svg class="ic"><use href="#i-eye"/></svg>Интеллектуальные способности</h3>
+          <div class="stats">
+            <div class="stat t-mid" data-value="5" style="--d:.0s"><div class="s-head"><span>Хитрость</span><span class="s-val"><b class="s-num">5</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-max" data-value="10" style="--d:.06s"><div class="s-head"><span>Интеллект<em class="s-max">предел</em></span><span class="s-val"><b class="s-num">10</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-high" data-value="8" style="--d:.12s"><div class="s-head"><span>Сообразительность</span><span class="s-val"><b class="s-num">8</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-high" data-value="7" style="--d:.18s"><div class="s-head"><span>Изворотливость</span><span class="s-val"><b class="s-num">7</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-low" data-value="4" style="--d:.24s"><div class="s-head"><span>Агрессивность</span><span class="s-val"><b class="s-num">4</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-low" data-value="4" style="--d:.3s"><div class="s-head"><span>Доброта</span><span class="s-val"><b class="s-num">4</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-high" data-value="7" style="--d:.36s"><div class="s-head"><span>Харизма</span><span class="s-val"><b class="s-num">7</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+            <div class="stat t-low" data-value="4" style="--d:.42s"><div class="s-head"><span>Эмпатия</span><span class="s-val"><b class="s-num">4</b> / 10</span></div><div class="s-track"><i class="s-fill"></i></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="skills">
+        <article class="card skill sk-vio" data-reveal style="--d:.1s">
+          <span class="s-ic"><svg class="ic"><use href="#i-portal"/></svg></span>
+          <h4>Курокогава</h4>
+          <p>Способность перемещаться сквозь тени, появляясь в любой точке, покрытой тьмой.</p>
+        </article>
+        <article class="card skill sk-red" data-reveal style="--d:.16s">
+          <span class="s-ic"><svg class="ic"><use href="#i-drain"/></svg></span>
+          <h4>Трифорс</h4>
+          <p>Его клинок поглощает жизненную силу, отдавая ее владельцу. (По 5 ХП за пост)</p>
+        </article>
+        <article class="card skill sk-blu" data-reveal style="--d:.22s">
+          <span class="s-ic"><svg class="ic"><use href="#i-silence"/></svg></span>
+          <h4>Шёпот</h4>
+          <p>Может сделать область вокруг себя абсолютно бесшумной.</p>
+        </article>
+        <article class="card skill sk-grn" data-reveal style="--d:.28s">
+          <span class="s-ic"><svg class="ic"><use href="#i-regen"/></svg></span>
+          <h4>Феноменальная регенерация</h4>
+          <p>Тело Казунохи срастается с неестественной скоростью: <strong style="color:#c8f5d8">отрубленная рука восстанавливается за считанные секунды</strong>, глубокие раны затягиваются на глазах, сломанные кости встают на место с хрустом. Обычный противник просто не успевает осознать, что ранил его.</p>
+        </article>
+      </div>
+      <div class="weaknesses" data-reveal style="--d:.34s">
+        <div class="weak-head">
+          <span class="wh-line"></span>
+          <h3><svg class="rune"><use href="#r-thurisaz"/></svg>уязвимости</h3>
+          <span class="wh-line" style="background:linear-gradient(90deg,transparent,var(--line2))"></span>
+        </div>
+        <div class="weak-grid">
+          <article class="weak w-death">
+            <span class="w-badge"><i aria-hidden="true"></i>смертельно</span>
+            <span class="w-ic"><svg class="ic"><use href="#i-skull"/></svg></span>
+            <h4>Единственная смерть — обезглавливание</h4>
+            <p>Регенерация Казунохи <strong>бессильна против потери головы</strong> — это единственное, что может убить его по-настоящему. Но есть нюанс: сработать способен <em>только клинок, выкованный из особенной стали</em>. Обычное оружие, даже отрубившее голову, не остановит его — тело найдёт способ срасти её обратно, пусть и ценой мучительной агонии.</p>
+          </article>
+          <article class="weak w-sun">
+            <span class="w-badge"><i aria-hidden="true"></i>истощение</span>
+            <span class="w-ic"><svg class="ic"><use href="#i-sun"/></svg></span>
+            <h4>Солнечный свет</h4>
+            <p>Прямые солнечные лучи <strong>сильно ослабляют его</strong>: регенерация замедляется в разы, тени — источник Курокогавы — становятся тоньше и рыхлее, а сам Казуноха теряет привычную плавность движений. При длительном воздействии кожа начинает дымиться, оставляя после себя тонкий пепельный след. Поэтому днём он предпочитает <em>глубокие тени, помещения и густую ткань плаща</em>.</p>
+          </article>
+        </div>
+      </div>
+      <div class="equip">
+        <article class="card eq-item" data-reveal style="--d:.1s"><svg class="ic"><use href="#i-blade"/></svg><p>Клинок «Райтего» — фамильный меч из метеоритной стали.</p></article>
+        <article class="card eq-item" data-reveal style="--d:.14s"><svg class="ic"><use href="#i-needles"/></svg><p>Набор метательных игл с паралитическим ядом ночной орхидеи. (Эффект яда, эффект длится 5 постов, отнимает по 5 ХП за прост)</p></article>
+        <article class="card eq-item" data-reveal style="--d:.18s"><svg class="ic"><use href="#i-bell"/></svg><p>Серебряный колокольчик (не имеет свойств).</p></article>
+        <article class="card eq-item gold-item" data-reveal style="--d:.22s"><svg class="ic"><use href="#i-coins"/></svg><p>Кошелёк с 10 золотыми.</p></article>
+      </div>
+    </section>
+    <section class="panel" id="panel-appearance" data-panel-id="appearance" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+      <div class="p-head">
+        <span class="eyebrow"><svg class="ic"><use href="#i-eye"/></svg>облик</span>
+        <h2>Внешность</h2>
+        <div class="sub">✦ Красота, от которой холодеет кровь ✦</div>
+        <div class="clan-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <article class="card prose" data-reveal style="--d:.05s">
+        <h3><svg class="ic"><use href="#i-eye"/></svg>Общий облик</h3>
+        <p>Высокий мужчина атлетического телосложения с бледной фарфоровой кожей. Длинные волосы разделены на две контрастные части — правая половина чёрная, левая белоснежная, собраны в небрежный хвост. Лицо частично скрыто ритуальной полумаской белого цвета с красными точечными узорами (символ клана Катакура). Левый глаз закрыт тёмной повязкой с вышитым узором, правый — ярко светится фиолетово-синим светом, особенно в бою. Носит тёмный многослойный плащ с традиционными восточными узорами (волны, облака), под которым — тёмная одежда с красными акцентами и широким красным поясом-оберегом. На плече почти всегда сидит белый лис с красными отметинами на лбу — его духовный компаньон. В руке часто держит длинную курительную трубку с золотым мундштуком.</p>
+      </article>
+      <div class="gallery">
+        <figure class="g-card" data-reveal style="--d:.1s" data-slot="1" tabindex="0" role="button" aria-label="Фото №1: добавить изображение">
+          <div class="g-media">
+            <img class="g-photo" src="3.jpg" alt="Казуноха — с трубкой и лисой" draggable="false">
+            <div class="g-empty"><div class="g-empty-inner"><svg class="ic big-ic"><use href="#i-image"/></svg><span class="g-num">Фото №1</span><span class="g-name">С трубкой и лисой</span><p class="g-hint">Впишите адрес картинки в <code>src</code> у пометки «ФОТО №1» в index.html — или перетащите файл сюда.</p><p class="g-err">Не удалось загрузить изображение — проверьте ссылку в src.</p><button class="g-pick" type="button"><svg class="ic"><use href="#i-image"/></svg>Выбрать файл</button></div></div>
+            <div class="g-load" aria-hidden="true"><svg class="rune"><use href="#r-sowilo"/></svg></div>
+            <span class="g-badge"><i aria-hidden="true"></i>предпросмотр</span>
+            <button class="g-replace" type="button" aria-label="Заменить фото №1" title="Выбрать другой файл"><svg class="ic"><use href="#i-refresh"/></svg></button>
+          </div>
+          <figcaption><span class="g-cap">С трубкой и лисой</span><svg class="ic g-zoom"><use href="#i-zoom"/></svg></figcaption>
+        </figure>
+        <figure class="g-card" data-reveal style="--d:.16s" data-slot="2" tabindex="0" role="button" aria-label="Фото №2: добавить изображение">
+          <div class="g-media">
+            <img class="g-photo" src="2.jpg" alt="Казуноха — в ритуальной маске" draggable="false">
+            <div class="g-empty"><div class="g-empty-inner"><svg class="ic big-ic"><use href="#i-image"/></svg><span class="g-num">Фото №2</span><span class="g-name">В маске</span><p class="g-hint">Впишите адрес картинки в <code>src</code> у пометки «ФОТО №2» в index.html — или перетащите файл сюда.</p><p class="g-err">Не удалось загрузить изображение — проверьте ссылку в src.</p><button class="g-pick" type="button"><svg class="ic"><use href="#i-image"/></svg>Выбрать файл</button></div></div>
+            <div class="g-load" aria-hidden="true"><svg class="rune"><use href="#r-sowilo"/></svg></div>
+            <span class="g-badge"><i aria-hidden="true"></i>предпросмотр</span>
+            <button class="g-replace" type="button" aria-label="Заменить фото №2" title="Выбрать другой файл"><svg class="ic"><use href="#i-refresh"/></svg></button>
+          </div>
+          <figcaption><span class="g-cap">В маске</span><svg class="ic g-zoom"><use href="#i-zoom"/></svg></figcaption>
+        </figure>
+      </div>
+      <div class="features">
+        <article class="card feat" data-reveal style="--d:.1s"><h4><svg class="ic"><use href="#i-scar"/></svg>Шрамы</h4><p>Десятки шрамов на теле, и один на шее(!)</p></article>
+        <article class="card feat" data-reveal style="--d:.16s"><h4><svg class="ic"><use href="#i-snow"/></svg>Аура холода</h4><p>Вокруг него всегда на градус холоднее, чем в помещении; его дыхание в тёплую погоду оставляет лёгкий пар.</p></article>
+        <article class="card feat" data-reveal style="--d:.22s"><h4><svg class="ic"><use href="#i-voice"/></svg>Голос</h4><p>Низкий, бархатный, с металлическим оттенком; те, кто слышал его шёпот, говорят, что он звучит как звон хрустальных колокольчиков.</p></article>
+      </div>
+      <blockquote class="quote" data-reveal style="--d:.26s">
+        Он не входит в комнату — он в неё просачивается, как тьма под закрытую дверь.
+        <svg class="rune q-rune" aria-hidden="true"><use href="#r-sowilo"/></svg>
+      </blockquote>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="f-runes" aria-hidden="true"><svg class="rune"><use href="#r-fehu"/></svg><svg class="rune"><use href="#r-algiz"/></svg><svg class="rune"><use href="#r-othala"/></svg><svg class="rune"><use href="#r-dagaz"/></svg><svg class="rune"><use href="#r-tiwaz"/></svg></div>
+  <p><b>Катакура Казуноха</b> · Тень Затмения · анкета персонажа<br>Кхарада ждёт. Врата откроются, когда придёт время.</p>
+</footer>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <div class="lb-back" id="lbBack"></div>
+  <figure class="lb-fig"><div class="lb-art"><img id="lbImg" src="" alt=""></div><figcaption><span id="lbCaption"></span><button class="lb-close" id="lbClose" aria-label="Закрыть"><svg class="ic"><use href="#i-close"/></svg></button></figcaption></figure>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+<input type="file" id="musicInput" accept="audio/*" hidden>
+<noscript><style>.panel{display:block!important}.ent,[data-reveal]{opacity:1!important;transform:none!important}.flame,.t-glow{opacity:1!important}</style></noscript>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DPR=Math.min(window.devicePixelRatio||1,1.75);
+const S={panel:"main",attempts:0,candle:false,statsToken:0};
+const A={ctx:null,master:null,send:null,enabled:true,vol:.8,sfxOk:true};
+const toasts=$("#toasts");
+function toast(msg){
+  const t=document.createElement("div");t.className="toast";
+  t.innerHTML='<svg class="rune" aria-hidden="true"><use href="#r-algiz"/></svg><span></span>';
+  t.querySelector("span").textContent=msg;
+  toasts.appendChild(t);
+  while(toasts.children.length>2)toasts.firstChild.remove();
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),320)},4200);
+}
+function noiseBuffer(ctx,sec){
+  const b=ctx.createBuffer(1,Math.max(1,Math.floor(ctx.sampleRate*sec)),ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b;
+}
+function ensureSfx(){
+  if(A.ctx||!A.sfxOk)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)throw new Error("no webaudio");
+    const ctx=new AC();A.ctx=ctx;
+    const master=ctx.createGain();master.gain.value=A.enabled?A.vol:0;master.connect(ctx.destination);
+    A.master=master;
+    const send=ctx.createGain();send.gain.value=1;
+    const dly=ctx.createDelay(1);dly.delayTime.value=.21;
+    const fb=ctx.createGain();fb.gain.value=.32;
+    const wet=ctx.createGain();wet.gain.value=.5;
+    send.connect(dly);dly.connect(fb);fb.connect(dly);dly.connect(wet);wet.connect(master);
+    A.send=send;
+    if(ctx.state==="suspended")ctx.resume();
+    scheduleDrip();
+  }catch(e){A.sfxOk=false;}
+}
+function sfxReady(){return A.ctx&&A.enabled&&A.sfxOk;}
+function gateSound(){
+  if(!sfxReady())return;const ctx=A.ctx,t=ctx.currentTime;
+  const n=ctx.createBufferSource();n.buffer=noiseBuffer(ctx,1.3);
+  const lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=95;lp.Q.value=1;
+  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.4,t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);
+  n.connect(lp);lp.connect(g);g.connect(A.master);n.start(t);n.stop(t+1.3);
+  const o=ctx.createOscillator();o.type="sine";o.frequency.setValueAtTime(52,t);o.frequency.exponentialRampToValueAtTime(30,t+.8);
+  const og=ctx.createGain();og.gain.setValueAtTime(.22,t);og.gain.exponentialRampToValueAtTime(.0001,t+.9);
+  o.connect(og);og.connect(A.master);o.start(t);o.stop(t+1);
+  n.onended=()=>{n.disconnect();lp.disconnect();g.disconnect();};o.onended=()=>{o.disconnect();og.disconnect();};
+}
+function chainSound(){
+  if(!sfxReady())return;const ctx=A.ctx,t=ctx.currentTime;
+  const n=ctx.createBufferSource();n.buffer=noiseBuffer(ctx,.14);
+  const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=2.2;
+  const g=ctx.createGain();g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+  n.connect(bp);bp.connect(g);g.connect(A.master);
+  const e=ctx.createGain();e.gain.value=.5;g.connect(e);e.connect(A.send);
+  n.start(t);n.stop(t+.18);
+  const o=ctx.createOscillator();o.type="sine";o.frequency.setValueAtTime(96,t);o.frequency.exponentialRampToValueAtTime(58,t+.22);
+  const og=ctx.createGain();og.gain.setValueAtTime(.16,t);og.gain.exponentialRampToValueAtTime(.0001,t+.3);
+  o.connect(og);og.connect(A.master);o.start(t);o.stop(t+.32);
+  n.onended=()=>{n.disconnect();bp.disconnect();g.disconnect();e.disconnect();};
+  o.onended=()=>{o.disconnect();og.disconnect();};
+}
+function tickSound(){
+  if(!sfxReady())return;const ctx=A.ctx,t=ctx.currentTime;
+  const n=ctx.createBufferSource();n.buffer=noiseBuffer(ctx,.06);
+  const hp=ctx.createBiquadFilter();hp.type="highpass";hp.frequency.value=1900;
+  const g=ctx.createGain();g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.06);
+  n.connect(hp);hp.connect(g);g.connect(A.master);n.start(t);n.stop(t+.07);
+  n.onended=()=>{n.disconnect();hp.disconnect();g.disconnect();};
+}
+function dripSound(){
+  if(!sfxReady())return;const ctx=A.ctx,t=ctx.currentTime;
+  const o=ctx.createOscillator();o.type="sine";
+  o.frequency.setValueAtTime(950+Math.random()*350,t);o.frequency.exponentialRampToValueAtTime(240,t+.11);
+  const g=ctx.createGain();g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);
+  o.connect(g);g.connect(A.master);
+  const e=ctx.createGain();e.gain.value=.8;g.connect(e);e.connect(A.send);
+  o.start(t);o.stop(t+.3);o.onended=()=>{o.disconnect();g.disconnect();e.disconnect();};
+}
+let dripTimer=null;
+function spawnRipple(){
+  const floor=$("#dFloor");if(!floor||S.panel!=="biography")return;
+  const r=document.createElement("i");r.className="ripple";
+  r.style.left=(14+Math.random()*72)+"%";
+  floor.appendChild(r);r.addEventListener("animationend",()=>r.remove());
+  setTimeout(()=>{if(r.parentNode)r.remove()},1400);
+}
+function scheduleDrip(){
+  clearTimeout(dripTimer);
+  dripTimer=setTimeout(()=>{
+    if(sfxReady()&&S.panel==="biography"&&!document.hidden){dripSound();spawnRipple();}
+    scheduleDrip();
+  },5000+Math.random()*8000);
+}
+const music=$("#bgMusic"),musicInput=$("#musicInput");
+const playBtn=$("#playBtn"),muteBtn=$("#muteBtn"),volEl=$("#vol"),
+      tCur=$("#tCur"),tTot=$("#tTot"),pState=$("#pState"),
+      icPlay=$("#icPlay"),icPause=$("#icPause"),icVol=$("#icVol"),icMute=$("#icMute"),
+      eqBars=$$("#pEq i");
+let hasTrack=!!(music.getAttribute("src")||"").trim();
+let musicErr=false,musicPreview=false,autoTried=false,everPlayed=false,musicObj=null;
+function fmt(s){
+  if(!isFinite(s)||s<0)return "—:—";
+  s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+}
+function musicPlaying(){return hasTrack&&!musicErr&&!music.paused&&!music.ended;}
+function updatePlayer(){
+  const playing=musicPlaying();
+  icPlay.hidden=playing;icPause.hidden=!playing;
+  playBtn.classList.toggle("pulse",hasTrack&&!everPlayed&&!musicErr);
+  playBtn.setAttribute("aria-label",!hasTrack?"Добавить музыкальный трек":playing?"Пауза":"Воспроизвести музыку");
+  muteBtn.classList.toggle("off",!A.enabled);
+  muteBtn.setAttribute("aria-pressed",String(!A.enabled));
+  icVol.hidden=!A.enabled;icMute.hidden=A.enabled;
+  pState.textContent=!A.enabled?"без звука":musicErr?"ошибка трека":!hasTrack?"добавьте трек":playing?(musicPreview?"♪ предпросмотр":"звучит"):"пауза";
+  tTot.textContent=hasTrack&&!musicErr?fmt(music.duration):"—:—";
+}
+function tryPlay(){
+  if(!hasTrack||musicErr)return;
+  const p=music.play();
+  if(p&&p.catch)p.catch(()=>{updatePlayer();});
+}
+music.addEventListener("play",()=>{everPlayed=true;updatePlayer();});
+music.addEventListener("pause",updatePlayer);
+music.addEventListener("loadedmetadata",updatePlayer);
+music.addEventListener("error",()=>{if(!hasTrack)return;musicErr=true;updatePlayer();});
+playBtn.addEventListener("click",()=>{
+  ensureSfx();
+  if(!hasTrack||musicErr){
+    if(musicErr)toast("Трек не загрузился — проверьте src у тега audio или выберите файл с диска.");
+    musicInput.click();return;
+  }
+  if(music.paused)tryPlay();else music.pause();
+});
+musicInput.addEventListener("change",()=>{
+  const f=musicInput.files&&musicInput.files[0];musicInput.value="";
+  if(!f)return;
+  if(!(f.type.startsWith("audio/")||/\.(mp3|ogg|wav|m4a|flac|aac|opus)$/i.test(f.name))){toast("Это не аудиофайл");return;}
+  if(musicObj)URL.revokeObjectURL(musicObj);
+  musicObj=URL.createObjectURL(f);
+  music.src=musicObj;music.load();
+  hasTrack=true;musicErr=false;musicPreview=true;
+  music.muted=!A.enabled;music.volume=A.vol;
+  tryPlay();updatePlayer();
+  toast("Играет локальный файл (до перезагрузки).");
+});
+muteBtn.addEventListener("click",()=>{
+  A.enabled=!A.enabled;
+  music.muted=!A.enabled;
+  if(A.ctx)A.master.gain.setTargetAtTime(A.enabled?A.vol:0,A.ctx.currentTime,.06);
+  if(A.enabled){ensureSfx();if(hasTrack&&!musicErr&&!everPlayed)tryPlay();}
+  updatePlayer();
+});
+volEl.addEventListener("input",()=>{
+  A.vol=volEl.value/100;
+  volEl.style.background=`linear-gradient(90deg,var(--vio) ${volEl.value}%,#2a2e4a ${volEl.value}%)`;
+  music.volume=A.vol;
+  if(A.ctx&&A.enabled)A.master.gain.setTargetAtTime(A.vol,A.ctx.currentTime,.05);
+});
+music.volume=A.vol;
+function firstGesture(){
+  window.removeEventListener("pointerdown",firstGesture);
+  window.removeEventListener("keydown",firstGesture);
+  ensureSfx();
+  if(!autoTried){autoTried=true;if(A.enabled&&hasTrack&&!musicErr)tryPlay();}
+}
+window.addEventListener("pointerdown",firstGesture);
+window.addEventListener("keydown",firstGesture);
+const tabs=$$(".tab"),panels=$$(".panel"),tablist=$("#tablist");
+const IDS=["main","character","biography","race","power","appearance"];
+const dungeon=$("#dungeon");
+function activate(id,opts){
+  opts=opts||{};
+  if(IDS.indexOf(id)<0)id="main";
+  const changed=S.panel!==id;S.panel=id;
+  document.body.dataset.panel=id;
+  tabs.forEach(t=>{
+    const on=t.dataset.tab===id;
+    t.classList.toggle("active",on);t.setAttribute("aria-selected",String(on));t.tabIndex=on?0:-1;
+  });
+  panels.forEach(p=>{
+    const on=p.dataset.panelId===id;
+    p.hidden=!on;p.classList.toggle("active",on);
+  });
+  if(id==="biography"){
+    dungeon.classList.remove("entered");void dungeon.offsetWidth;dungeon.classList.add("entered");
+    requestAnimationFrame(sizeEmbers);
+    if(changed)gateSound();
+  }else if(changed)tickSound();
+  if(id==="power")animateStats();
+  if(opts.scroll!==false&&changed)window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+  if(opts.push!==false)history.replaceState(null,"","#"+id);
+}
+tabs.forEach(t=>t.addEventListener("click",()=>activate(t.dataset.tab)));
+tablist.addEventListener("keydown",e=>{
+  const i=tabs.findIndex(t=>t.dataset.tab===S.panel);let n=null;
+  if(e.key==="ArrowRight")n=(i+1)%tabs.length;
+  else if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+  else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;
+  if(n!==null){e.preventDefault();tabs[n].focus();activate(tabs[n].dataset.tab);}
+});
+window.addEventListener("hashchange",()=>activate(location.hash.slice(1),{push:false}));
+function animateStats(){
+  const token=++S.statsToken;
+  $$("#panel-power .stat").forEach((st,i)=>{
+    const v=+st.dataset.value,fill=st.querySelector(".s-fill"),num=st.querySelector(".s-num");
+    fill.style.width="0%";num.textContent="0";
+    setTimeout(()=>{
+      if(token!==S.statsToken)return;
+      fill.style.width=(v*10)+"%";
+      const t0=performance.now(),dur=reduced?1:850;
+      (function count(now){
+        if(token!==S.statsToken)return;
+        const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);
+        num.textContent=String(Math.round(v*e));
+        if(p<1)requestAnimationFrame(count);
+      })(t0);
+    },reduced?0:120+i*70);
+  });
+}
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add("revealed");io.unobserve(en.target);}
+}),{threshold:.1,rootMargin:"0px 0px -6% 0px"});
+$$("[data-reveal]").forEach(el=>io.observe(el));
+const sealBtn=$("#sealBtn"),doorChains=$("#doorChains"),attemptsBox=$("#attempts"),attemptsN=$("#attemptsN");
+const SEAL_MSG=["Печать Кхарады холодна и неподвижна.","Цепи дрогнули… но врата молчат.","Руны вспыхнули и погасли. Не время.","Камень помнит больше, чем ты. Врата закрыты.","Кхарада признаёт только терпение."];
+sealBtn.addEventListener("click",()=>{
+  S.attempts++;attemptsBox.hidden=false;attemptsN.textContent=S.attempts;
+  doorChains.classList.remove("rattling");void doorChains.getBoundingClientRect();doorChains.classList.add("rattling");
+  sealBtn.classList.remove("flare");void sealBtn.offsetWidth;sealBtn.classList.add("flare");
+  chainSound();
+  toast(SEAL_MSG[Math.min(S.attempts-1,SEAL_MSG.length-1)]);
+});
+const candleBtn=$("#candleBtn"),niche=$("#niche");
+candleBtn.addEventListener("click",()=>{
+  S.candle=!S.candle;
+  niche.classList.toggle("lit",S.candle);
+  candleBtn.setAttribute("aria-pressed",String(S.candle));
+  if(S.candle&&S.attempts===0&&!niche.dataset.toasted){niche.dataset.toasted="1";toast("Огонёк дрожит. Записей всё ещё нет.");}
+  if(S.candle)tickSound();
+});
+const photoInput=$("#photoInput");
+const slots=$$(".g-card").map(card=>{
+  const s={card,img:card.querySelector(".g-photo"),cap:card.querySelector(".g-cap").textContent.trim(),num:card.dataset.slot,status:"empty",preview:false,obj:null};
+  s.img.addEventListener("load",()=>{
+    if(!s.img.getAttribute("src"))return;
+    s.status="ready";
+    card.classList.remove("is-loading","is-error");
+    card.classList.add("is-ready");
+    card.classList.toggle("is-preview",s.preview);
+    card.setAttribute("aria-label","Открыть фото: "+s.cap);
+    if(s.preview)toast("Фото №"+s.num+" — предпросмотр до перезагрузки.");
+  });
+  s.img.addEventListener("error",()=>{
+    if(!s.img.getAttribute("src"))return;
+    s.status="error";
+    card.classList.remove("is-loading","is-ready","is-preview");
+    card.classList.add("is-error");
+  });
+  const src=(s.img.getAttribute("src")||"").trim();
+  if(src){s.status="loading";card.classList.add("is-loading");}
+  return s;
+});
+let pickSlot=null;
+function pickPhoto(s){pickSlot=s;photoInput.click();}
+function loadPhotoFile(s,file){
+  if(!file)return;
+  if(!(file.type.startsWith("image/")||/\.(jpe?g|png|gif|webp|avif|bmp|svg)$/i.test(file.name))){toast("Это не изображение");return;}
+  if(s.obj)URL.revokeObjectURL(s.obj);
+  s.obj=URL.createObjectURL(file);s.preview=true;
+  s.status="loading";
+  s.card.classList.remove("is-error","is-ready");
+  s.card.classList.add("is-loading");
+  s.img.src=s.obj;
+}
+photoInput.addEventListener("change",()=>{
+  const f=photoInput.files&&photoInput.files[0];photoInput.value="";
+  if(f&&pickSlot)loadPhotoFile(pickSlot,f);
+  pickSlot=null;
+});
+slots.forEach(s=>{
+  const card=s.card;
+  card.addEventListener("click",()=>{if(s.status==="ready")openLb(s);else pickPhoto(s);});
+  card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();if(s.status==="ready")openLb(s);else pickPhoto(s);}
+  });
+  card.querySelector(".g-pick").addEventListener("click",e=>{e.stopPropagation();pickPhoto(s);});
+  card.querySelector(".g-replace").addEventListener("click",e=>{e.stopPropagation();pickPhoto(s);});
+  ["dragenter","dragover"].forEach(ev=>card.addEventListener(ev,e=>{e.preventDefault();card.classList.add("is-drop");}));
+  card.addEventListener("dragleave",e=>{if(!card.contains(e.relatedTarget))card.classList.remove("is-drop");});
+  card.addEventListener("drop",e=>{
+    e.preventDefault();card.classList.remove("is-drop");
+    const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    loadPhotoFile(s,f);
+  });
+  if(matchMedia("(hover:hover)").matches&&!reduced){
+    card.addEventListener("pointermove",e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*6+"deg");
+      card.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*6+"deg");
+    });
+    card.addEventListener("pointerleave",()=>{card.style.setProperty("--rx","0deg");card.style.setProperty("--ry","0deg");});
+  }
+});
+const lb=$("#lightbox"),lbImg=$("#lbImg"),lbCaption=$("#lbCaption"),lbClose=$("#lbClose");
+let lbReturn=null;
+function openLb(s){
+  lbImg.src=s.img.currentSrc||s.img.src;
+  lbImg.alt=s.img.alt||s.cap;
+  lbCaption.textContent=s.cap;
+  lbReturn=s.card;lb.hidden=false;document.body.classList.add("lb-open");lbClose.focus();
+}
+function closeLb(){
+  lb.hidden=true;document.body.classList.remove("lb-open");lbImg.removeAttribute("src");
+  if(lbReturn)lbReturn.focus();lbReturn=null;
+}
+lbClose.addEventListener("click",closeLb);
+$("#lbBack").addEventListener("click",closeLb);
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!lb.hidden)closeLb();});
+const starCv=$("#stars"),starCtx=starCv.getContext("2d");
+let stars=[],shoot=null,nextShoot=performance.now()+6000;
+function makeStars(){
+  stars=[];const n=Math.min(160,Math.floor(innerWidth*innerHeight/9000));
+  for(let i=0;i<n;i++)stars.push({
+    x:Math.random(),y:Math.random(),r:.5+Math.random()*1.3,
+    ph:Math.random()*Math.PI*2,sp:.4+Math.random()*1.2,
+    c:["#cfd6ea","#cfd6ea","#cfd6ea","#8b6cff","#5aa0ff"][Math.floor(Math.random()*5)]
+  });
+}
+function sizeStars(){
+  starCv.width=innerWidth*DPR;starCv.height=innerHeight*DPR;
+  starCtx.setTransform(DPR,0,0,DPR,0,0);
+}
+function drawStars(t){
+  starCtx.clearRect(0,0,innerWidth,innerHeight);
+  starCtx.globalCompositeOperation="lighter";
+  for(const s of stars){
+    const a=reduced?.6:.28+.5*(.5+.5*Math.sin(t*.001*s.sp+s.ph));
+    starCtx.globalAlpha=a;starCtx.fillStyle=s.c;
+    starCtx.beginPath();starCtx.arc(s.x*innerWidth,s.y*innerHeight,s.r,0,6.283);starCtx.fill();
+  }
+  if(!reduced){
+    if(!shoot&&t>nextShoot){
+      shoot={x:Math.random()*innerWidth*.7+innerWidth*.15,y:Math.random()*innerHeight*.25+20,vx:-(4+Math.random()*3),vy:2+Math.random()*1.6,life:1};
+    }
+    if(shoot){
+      shoot.x+=shoot.vx;shoot.y+=shoot.vy;shoot.life-=.016;
+      const g=starCtx.createLinearGradient(shoot.x,shoot.y,shoot.x-shoot.vx*9,shoot.y-shoot.vy*9);
+      g.addColorStop(0,"rgba(230,236,255,"+(.9*shoot.life)+")");g.addColorStop(1,"rgba(139,108,255,0)");
+      starCtx.strokeStyle=g;starCtx.lineWidth=1.6;starCtx.globalAlpha=1;
+      starCtx.beginPath();starCtx.moveTo(shoot.x,shoot.y);starCtx.lineTo(shoot.x-shoot.vx*9,shoot.y-shoot.vy*9);starCtx.stroke();
+      if(shoot.life<=0||shoot.x<-60){shoot=null;nextShoot=t+9000+Math.random()*8000;}
+    }
+  }
+  starCtx.globalAlpha=1;starCtx.globalCompositeOperation="source-over";
+}
+const embCv=$("#embers"),embCtx=embCv.getContext("2d");
+let embers=[],embW=0,embH=0,zones=[],spawnAcc=0;
+function sizeEmbers(){
+  if(S.panel!=="biography")return;
+  const r=dungeon.getBoundingClientRect();if(r.width<10)return;
+  embW=r.width;embH=r.height;
+  embCv.width=embW*DPR;embCv.height=embH*DPR;
+  embCtx.setTransform(DPR,0,0,DPR,0,0);
+  zones=[];
+  ["#torchL","#torchR"].forEach(id=>{
+    const el=$(id);if(!el)return;
+    const tr=el.getBoundingClientRect();
+    if(tr.width>0)zones.push({x:tr.left-r.left+tr.width/2,y:tr.top-r.top+10});
+  });
+}
+function spawnEmber(){
+  const fromTorch=zones.length&&Math.random()<.55;
+  if(fromTorch){
+    const z=zones[Math.floor(Math.random()*zones.length)];
+    embers.push({x:z.x+(Math.random()-.5)*12,y:z.y+(Math.random()-.5)*8,
+      vx:(Math.random()-.5)*8,vy:-(14+Math.random()*22),life:0,max:2+Math.random()*2.4,
+      r:.8+Math.random()*1.6,c:Math.random()<.85?"255,180,90":"139,108,255",wob:Math.random()*6.28});
+  }else{
+    embers.push({x:Math.random()*embW,y:embH-8-Math.random()*30,
+      vx:(Math.random()-.5)*6,vy:-(7+Math.random()*14),life:0,max:3+Math.random()*3,
+      r:.6+Math.random()*1.4,c:Math.random()<.5?"255,170,84":(Math.random()<.5?"139,108,255":"160,170,200"),wob:Math.random()*6.28});
+  }
+}
+function drawEmbers(dt,t){
+  embCtx.clearRect(0,0,embW,embH);
+  if(S.panel!=="biography"||reduced)return;
+  spawnAcc+=dt*11;
+  while(spawnAcc>1&&embers.length<56){spawnAcc--;spawnEmber();}
+  embCtx.globalCompositeOperation="lighter";
+  for(let i=embers.length-1;i>=0;i--){
+    const e=embers[i];e.life+=dt;
+    if(e.life>=e.max){embers.splice(i,1);continue;}
+    e.x+=(e.vx+Math.sin(t*.002+e.wob)*7)*dt;e.y+=e.vy*dt;
+    const a=Math.sin(Math.PI*e.life/e.max)*.8;
+    embCtx.fillStyle="rgba("+e.c+","+a.toFixed(3)+")";
+    embCtx.beginPath();embCtx.arc(e.x,e.y,e.r,0,6.283);embCtx.fill();
+  }
+  embCtx.globalCompositeOperation="source-over";
+}
+let raf=null,lastT=performance.now(),lastTimeUi=0,starsDrawn=false;
+let eqH=[3,3,3,3,3],eqTarget=[3,3,3,3,3],eqNext=0;
+function loop(t){
+  raf=requestAnimationFrame(loop);
+  const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  if(!reduced||!starsDrawn){drawStars(t);starsDrawn=true;}
+  drawEmbers(dt,t);
+  const playing=musicPlaying()&&A.enabled;
+  if(playing&&!reduced){
+    if(t>eqNext){
+      eqNext=t+130;
+      eqTarget=eqTarget.map((_,i)=>3+Math.random()*15*(.45+.55*Math.abs(Math.sin(t*.0035+i*1.7))));
+    }
+    eqH=eqH.map((h,i)=>h+(eqTarget[i]-h)*.25);
+  }else if(playing&&reduced){eqH=[9,13,7,15,10];}
+  else eqH=eqH.map(h=>h+(3-h)*.3);
+  eqBars.forEach((b,i)=>b.style.height=Math.max(3,Math.min(18,eqH[i])).toFixed(1)+"px");
+  if(t-lastTimeUi>250){
+    lastTimeUi=t;
+    tCur.textContent=hasTrack&&!musicErr?fmt(music.currentTime):"0:00";
+    if(hasTrack&&!musicErr)tTot.textContent=fmt(music.duration);
+  }
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(raf){cancelAnimationFrame(raf);raf=null;}}
+  else if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop);}
+});
+let resizeRaf=null;
+window.addEventListener("resize",()=>{
+  if(resizeRaf)return;
+  resizeRaf=requestAnimationFrame(()=>{resizeRaf=null;sizeStars();makeStars();starsDrawn=false;sizeEmbers();});
+});
+let scrollRaf=null;
+window.addEventListener("scroll",()=>{
+  if(scrollRaf)return;
+  scrollRaf=requestAnimationFrame(()=>{
+    scrollRaf=null;
+    $("#moon").style.setProperty("--par",(scrollY*.06)+"px");
+  });
+},{passive:true});
+sizeStars();makeStars();
+volEl.style.background="linear-gradient(90deg,var(--vio) 80%,#2a2e4a 80%)";
+updatePlayer();
+activate(location.hash.slice(1)||"main",{scroll:false,push:false});
+raf=requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
